@@ -2,7 +2,7 @@ import { useId } from 'react'
 import type { Story } from './stories'
 const scatter = (i: number, n: number) => Math.abs(Math.sin(i * 312.47 + n * 19.21) * 451.7) % 1
 const range = (n: number) => Array.from({ length: n }, (_, i) => i)
-export function Print({ c }: { c: Story }) {
+export function Print({ c }: { c: Pick<Story,'id'|'palette'> }) {
   const k = useId(),
     [ink, mid, mist, light] = c.palette
   const mountains = (base: number, seed: number, amp: number) =>

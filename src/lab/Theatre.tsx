@@ -74,7 +74,7 @@ function Jump({ story }: { story: Story }) {
     </div>
   )
 }
-function Lobby() {
+function Lobby({live}:{live:boolean}) {
   const history = runs()
   const [filter, select] = useState('全部')
   const [spot, highlight] = useState(
@@ -145,7 +145,10 @@ function Lobby() {
           </div>
         </div>
       </div>
-      <InviteVote />
+      <div className={live?'labTogether':''}>
+        <InviteVote />
+        {live&&<a className="voteLink labMulti" href={'/table.html#story='+spot.id}><span><UsersRound size={22}/></span><div><small>多人推演 · 2 至 6 人</small><b>每个人多听一句，判断会变吗？</b></div><ArrowRight size={17}/></a>}
+      </div>
       <div className="labRoster">
         <div className="labTabs">
           {['全部', '书中情境', '原创场景', '已探索'].map((f, i) => (
@@ -469,6 +472,7 @@ function TableGame({ c, act, goLive, busy, prepare }: Props & { c: Story }) {
             </li>
           ))}
         </ol>
+        {act&&!handoff&&<a href={'/table.html#story='+c.id} className='labMultiEntry'><UsersRound size={15}/>联机</a>}
         <button onClick={() => ask(!confirm)}>
           <RotateCcw size={15} />
           重开
@@ -848,5 +852,5 @@ function TableGame({ c, act, goLive, busy, prepare }: Props & { c: Story }) {
 export function Theatre(props: Props) {
   if (props.params.get('story') === 'vote') return <Ballot />
   const story = findStory(props.params.get('story') || '')
-  return story ? <TableGame key={story.id} c={story} {...props} /> : <Lobby />
+  return story ? <TableGame key={story.id} c={story} {...props} /> : <Lobby live={!!props.act}/>
 }

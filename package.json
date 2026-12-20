@@ -6,8 +6,9 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "start": "node server.mjs",
+    "party": "node world/party.mjs --lan",
     "dev": "vite",
-    "test": "node qa/check.mjs && node qa/study.mjs && node qa/process.mjs && node qa/people.mjs && node qa/world.mjs && node qa/lab.mjs"
+    "test": "node qa/check.mjs && node qa/study.mjs && node qa/process.mjs && node qa/people.mjs && node qa/world.mjs && node qa/lab.mjs && node qa/table.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",

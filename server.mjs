@@ -1,4 +1,6 @@
 import http from 'node:http'
+import {createTableRoute} from './world/tables.mjs'
+const tableRoute=createTableRoute()
 import { createWorldRoute } from './world/routes.mjs'
 import {
   readFileSync,
@@ -253,6 +255,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
     if (url.pathname.startsWith('/world/') || url.pathname === '/auth/callback')
       return await worldRoute(req, res)
+    if(url.pathname==='/api/table')return await tableRoute(req,res)
     if (url.pathname.startsWith('/api/')) {
       check(req.method === 'POST' && req.headers['content-type'] === 'application/json')
       check(

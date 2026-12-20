@@ -129,7 +129,7 @@ try {
   assert.equal(await l('.labStory').count(), 2)
   await tap('.labTabs button')
   await fits('lobby')
-  await l('.voteLink').click()
+  await l('.voteLink:not(.labMulti)').click()
   await click('封存并开票')
   assert.match(await l('.voteResult h2').innerText(), /6 票照常办/)
   assert.equal(await l('.votes .changed').count(), 4)
