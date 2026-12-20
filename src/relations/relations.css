@@ -1,0 +1,410 @@
+.relationDesk {
+  flex: 1;
+  min-height: 0;
+  margin: 18px 0 12px;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.banner + .relationDesk {
+  margin-top: 6px;
+}
+.relNav,
+.scopeStrip,
+.netToggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #eeefe6;
+}
+.relNav button,
+.scopeStrip button,
+.netToggle button {
+  flex: 1;
+  min-height: 32px;
+  border-radius: 8px;
+  color: #506258;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.relNav button[aria-current],
+.scopeStrip button[aria-pressed='true'],
+.netToggle button[aria-pressed='true'] {
+  color: var(--deep);
+  background: var(--white);
+  box-shadow: 0 1px 4px #28342118;
+  font-weight: 600;
+}
+.relationDesk .explore {
+  margin: 6px -7px 0;
+  padding: 8px 8px 22px;
+}
+.scopeStrip {
+  margin: 0 0 14px;
+}
+.scopeStrip b {
+  font-variant-numeric: tabular-nums;
+}
+.pathIntro {
+  margin: 16px 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #e6f0e8, #f6f1e1);
+}
+.pathIntro small {
+  color: #436655;
+}
+.pathIntro h3 {
+  font-size: 21px;
+  margin: 6px 0;
+}
+.pathIntro button {
+  text-align: left;
+  color: var(--deep);
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.pathMeta,
+.pinBar,
+.pathPoint,
+.toStage,
+.netControls,
+.netBrowse,
+.netControls label,
+.netEvidence button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.pathMeta,
+.pinBar,
+.netControls {
+  flex-wrap: wrap;
+}
+.pathMeta b,
+.pathPoint small,
+.pinBar > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+}
+.pathRoll {
+  margin: 6px 0 8px 8px;
+  padding-left: 18px;
+  border-left: 1px solid #cbd8ca;
+}
+.pathRoll article {
+  position: relative;
+  padding: 15px 0 10px;
+}
+.pathRoll article:before {
+  content: '';
+  position: absolute;
+  left: -23px;
+  top: 21px;
+  width: 9px;
+  height: 9px;
+  background: #a4b9a3;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.pathRoll .atNight:before {
+  background: var(--green);
+}
+.pathPoint {
+  border-radius: 10px;
+  margin-top: 9px;
+  padding: 6px 10px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.pathPoint .toStage,
+.netEvidence button {
+  flex: 1;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 4px 0;
+}
+.pathPoint small,
+.netEvidence small {
+  display: flex;
+  margin-bottom: 5px;
+}
+.pathPoint .arrowtxt,
+.netEvidence .arrowtxt {
+  font-size: 13px;
+  color: #325748;
+  margin: 0 8px 0 0;
+}
+.pathRoll summary {
+  color: var(--dim);
+  padding: 9px 3px;
+}
+.pinMoment {
+  font-size: 12px;
+  min-height: 34px;
+  color: var(--green);
+  flex: none;
+  padding: 0 5px;
+  gap: 4px;
+}
+.pinMoment[aria-pressed='true'] {
+  color: #945820;
+}
+.pinBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 10px 12px;
+  background: #f4eddb;
+  border-radius: 9px;
+  font-size: 12px;
+  box-shadow: 0 3px 8px #4b462014;
+}
+.pinBar > small {
+  width: 100%;
+}
+.pathPair,
+.netPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+}
+.pathPair button {
+  display: block;
+  background: #fffef9;
+  border-radius: 7px;
+  line-height: 1.7;
+  text-align: left;
+  padding: 9px;
+  overflow-wrap: anywhere;
+}
+.pathPair button small,
+.pathPair .arrowtxt {
+  display: flex;
+  font-size: 12px;
+}
+.netToggle {
+  flex: none;
+  padding: 3px;
+}
+.netToggle button {
+  padding-inline: 10px;
+  min-height: 28px;
+}
+.netControls label,
+.netLegend {
+  font-size: 12px;
+  color: #5b7066;
+}
+.netBrowse {
+  gap: 3px;
+}
+.netBrowse button {
+  height: 32px;
+  width: 27px;
+  border-radius: 6px;
+}
+.netBrowse button:enabled:hover,
+.netRow:hover,
+.netNode:hover span:last-child,
+.netEvidence button:hover {
+  background: var(--pale);
+}
+.netGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(196px, 1fr);
+  gap: 12px;
+  margin: 13px 0;
+}
+.graphPane {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+.netGraph {
+  position: relative;
+  aspect-ratio: 1.05;
+  width: 100%;
+  max-width: 505px;
+  align-self: center;
+  container-type: inline-size;
+}
+.netGraph svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.netGraph line {
+  transition:
+    stroke-width 0.32s,
+    opacity 0.25s;
+}
+.netNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.netGraph .netNode .face {
+  width: clamp(32px, 11cqw, 60px);
+  height: clamp(32px, 11cqw, 60px);
+  outline: 2px solid #fcfbf6;
+}
+.netNode span:last-child {
+  font-size: 12px;
+  white-space: nowrap;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.netGraph .netNode[aria-pressed='true'] .face {
+  outline-color: var(--green);
+}
+.netNode[aria-pressed='true'] span:last-child {
+  background: var(--green);
+  color: #fff;
+}
+.netRank,
+.netEvidence {
+  padding: 13px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.netRank {
+  align-self: center;
+  max-height: clamp(240px, 54cqw, 440px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.netRank > small,
+.netLegend {
+  display: block;
+  margin-top: 6px;
+}
+.netLegend {
+  text-align: center;
+  line-height: 1.6;
+}
+.netRow {
+  display: grid;
+  grid-template-columns: 1fr 32px 32px;
+  width: 100%;
+  text-align: right;
+  font-size: 12px;
+  gap: 2px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.netRow span:first-child {
+  text-align: left;
+}
+.netRow span.fewer {
+  color: #90531c;
+}
+.netHead {
+  color: var(--dim);
+  margin-top: 4px;
+}
+.netFocus p {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.netFocus .textbtn {
+  margin-top: 6px;
+}
+.netPair {
+  margin-bottom: 13px;
+}
+.netEvidence:only-child {
+  grid-column: 1/-1;
+}
+.netEvidence button {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  padding: 9px 0;
+}
+.netEvidence em {
+  font-style: normal;
+  color: #995a28;
+  margin-left: 8px;
+}
+@container (max-width:565px) {
+  .netGrid,
+  .netPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .netGraph {
+    max-width: 340px;
+  }
+  .netRank {
+    max-height: none;
+  }
+  .relationDesk .picker {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-items: center;
+  }
+  .relationDesk .picker button {
+    font-size: 11px;
+  }
+  .relationDesk .picker .face {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .pathRoll {
+    padding-left: 10px;
+  }
+  .pathRoll article:before {
+    left: -15px;
+  }
+  .pathPoint {
+    padding: 5px 6px;
+    gap: 3px;
+  }
+  .pinBar:has(.pathPair) {
+    position: static;
+  }
+  .pathPair {
+    grid-template-columns: 1fr;
+  }
+  .netToggle button {
+    padding-inline: 7px;
+  }
+}
+@container (max-width:355px) {
+  .relNav svg {
+    display: none;
+  }
+  .relNav button,
+  .scopeStrip button {
+    font-size: 12px;
+  }
+  .netRow,
+  .pinMoment {
+    min-height: 36px;
+  }
+}
+@media (max-height: 795px), (max-width: 780px) {
+  .relationDesk {
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+}

@@ -1,0 +1,460 @@
+.app .layout.changeMode {
+  display: flex;
+}
+.changeMode main {
+  flex: 1;
+  min-height: 0;
+  padding: 0 clamp(12px, 3vw, 58px) 0;
+  background: #faf9f4;
+}
+.changeMode .heading {
+  max-width: 1290px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 0 13px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.changeMode .heading > strong {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--deep);
+  letter-spacing: 0.08em;
+}
+.changeMode .banner {
+  max-width: 1290px;
+  width: 100%;
+  margin: 5px auto 0;
+}
+.changes {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.journey {
+  max-width: 1290px;
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: clamp(20px, 3.2vw, 58px);
+  margin: 0 auto;
+  padding: 22px 0 50px;
+}
+.subjects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+}
+.subjects button {
+  display: grid;
+  grid-template-columns: 43px auto;
+  justify-content: start;
+  text-align: left;
+  align-items: center;
+  min-height: 50px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  gap: 6px;
+}
+.subjects button svg {
+  justify-self: center;
+}
+.subjects button[aria-pressed='true'] {
+  font-weight: 600;
+  color: #164f3f;
+  background: #e3ebdf;
+}
+.subjects button:hover,
+.arcStops button:hover {
+  background: #edf0e7;
+}
+.subjects button:first-child {
+  margin-bottom: 7px;
+  border: 1px solid #dae2d6;
+}
+.journeyBody {
+  min-width: 0;
+  container-type: inline-size;
+}
+.journeyBody h1,
+.journeyBody h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #133f35;
+  text-wrap: pretty;
+}
+.arcIntro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  justify-content: space-between;
+}
+.arcIntro small,
+.arcStory > small,
+.arcWhy > small {
+  font-size: 12px;
+  color: #895323;
+  letter-spacing: 0.07em;
+}
+.arcIntro h1 {
+  font-size: clamp(24px, 3.1cqw, 35px);
+  margin: 6px 0 8px;
+}
+.journeyBody p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: #344d44;
+  margin: 6px 0;
+  text-wrap: pretty;
+}
+.arcIntro p {
+  font-size: 16px;
+  max-width: 51em;
+}
+.arcIntro .openArc {
+  flex-shrink: 0;
+  text-align: left;
+  padding: 11px 16px;
+  line-height: 1.7;
+  gap: 10px;
+  height: auto;
+}
+.openArc small {
+  display: block;
+  color: #e0efda;
+  font-size: 11px;
+  letter-spacing: normal;
+}
+.arcStops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin: 20px 0 26px;
+}
+.arcStops button {
+  background: #efeee6;
+  display: block;
+  border-radius: 9px;
+  padding: 13px;
+  text-align: left;
+  line-height: 1.5;
+}
+.arcStops small {
+  display: block;
+  margin-bottom: 3px;
+  color: #6c7567;
+  font-size: 12px;
+}
+.arcStops b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.arcStops button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.arcStops button[aria-pressed='true'] small {
+  color: #e5d5b0;
+}
+.arcStops.phaseTabs {
+  margin-bottom: 12px;
+}
+.journeyBody .phaseReading {
+  font-size: 15px;
+  border-left: 3px solid #b88d51;
+  padding: 0 0 0 14px;
+  margin: 10px 0;
+}
+.arcStops.phaseNights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 5px;
+}
+.arcStops.phaseNights button {
+  padding: 7px 10px;
+  line-height: 1.45;
+}
+.arcStops.phaseNights b {
+  font-size: 13px;
+}
+.arcStops.phaseNights button[aria-pressed='true'] {
+  background: #dbe9d8;
+  color: var(--deep);
+  box-shadow: inset 0 0 0 1px #a0b99e;
+}
+.arcStops.phaseNights button[aria-pressed='true'] small {
+  color: #39534a;
+}
+.arcStops button:only-child {
+  grid-column: 1/-1;
+  padding: 11px 14px;
+}
+.arcStops button:only-child small {
+  display: inline;
+  margin-right: 12px;
+}
+.groupStops button {
+  padding: 8px 11px;
+}
+.groupStops b {
+  font-size: 13px;
+}
+.arcColumns {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: clamp(24px, 4.5cqw, 65px);
+}
+.arcStory {
+  padding-top: 4px;
+}
+.journeyBody h2 {
+  font-size: clamp(19px, 2.25cqw, 26px);
+  margin: 8px 0 15px;
+}
+.journeyBody h3,
+.arcDoubt b,
+.echo > b {
+  font-size: 14px;
+  color: #215749;
+  font-weight: 600;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+.arcWhy {
+  background: #edf1e8;
+  padding: clamp(15px, 2.55cqw, 30px);
+  border-radius: 15px;
+}
+.arcWhy h2 {
+  font-size: clamp(18px, 2.02cqw, 23px);
+}
+.arcWider,
+.echo {
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid #cdd7ca;
+}
+.arcWider h3 {
+  margin-top: 0;
+}
+.arcWhy p,
+.echo p {
+  font-size: 14px;
+}
+.arcDoubt {
+  border-left: 2px solid #b58c52;
+  margin: 15px 0;
+  padding: 0 0 0 14px;
+}
+.arcDoubt b,
+.arcDoubt p {
+  color: #80532e;
+}
+.arcLinks {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.arcLinks button {
+  background: #ffffffa6;
+  text-align: left;
+  justify-content: start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.arcLinks button svg:last-child {
+  margin-left: auto;
+}
+.journeyBody .arcCaption,
+.journeyBody .arcEmpty {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #647167;
+}
+.arcStory > .exchange:first-of-type {
+  margin-top: 12px;
+}
+.nextArc {
+  margin: 18px 0 0 auto;
+  color: var(--green);
+  border-bottom: 1px solid #adc1b1;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+@media (max-height: 730px) {
+  .subjects {
+    position: static;
+  }
+  .subjects button {
+    min-height: 43px;
+    padding-block: 3px;
+  }
+}
+@media (max-width: 1100px) {
+  .journey {
+    grid-template-columns: 134px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .subjects button {
+    padding-inline: 7px;
+  }
+  .app .views {
+    gap: 6px;
+  }
+  .app .views button {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@media (max-width: 984px) {
+  .app .views button svg {
+    display: none;
+  }
+  .app .views button {
+    padding-inline: 2px;
+  }
+  .app .views {
+    gap: 5px;
+  }
+}
+@media (max-width: 880px) {
+  .journey {
+    display: block;
+    padding: 10px 0 25px;
+  }
+  .subjects {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .subjects button,
+  .subjects button:first-child {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    min-height: 38px;
+    padding: 3px;
+  }
+  .subjects .face {
+    width: 29px !important;
+    height: 29px !important;
+  }
+}
+@media (max-width: 780px) {
+  .app .views {
+    gap: 0;
+  }
+  .app .views button {
+    padding: 0;
+    font-size: clamp(11px, 3.33vw, 14px);
+  }
+  .changeMode .heading {
+    padding: 9px 0;
+  }
+  .changeMode .heading > strong {
+    font-size: 15px;
+  }
+  .changes {
+    scrollbar-gutter: auto;
+  }
+  .subjects button {
+    font-size: 12px;
+  }
+}
+@container (max-width:720px) {
+  .arcColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .arcIntro {
+    display: block;
+  }
+  .arcIntro h1 {
+    font-size: 22px;
+  }
+  .arcIntro p {
+    font-size: 14px;
+  }
+  .arcStops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 13px 0 17px;
+  }
+  .arcStops button {
+    padding: 8px;
+  }
+  .arcStops b {
+    font-size: 13px;
+  }
+  .arcIntro .openArc {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+  }
+  .openArc small {
+    display: inline;
+    margin-left: 7px;
+  }
+  .arcStory p {
+    font-size: 14px;
+  }
+  .nextArc {
+    font-size: 13px;
+  }
+}
+@media (max-width: 570px) {
+  .subjects button,
+  .subjects button:first-child {
+    flex-direction: column;
+    font-size: 12px;
+    gap: 3px;
+    border: 0;
+    padding: 4px 0;
+  }
+  .subjects button svg {
+    height: 29px;
+  }
+  .subjects {
+    gap: 2px;
+  }
+  .groupStops button small {
+    display: inline;
+    margin-right: 5px;
+  }
+  .groupStops button b {
+    font-size: 12px;
+  }
+  .groupStops button {
+    line-height: 1.5;
+  }
+  .groupStops {
+    gap: 3px;
+  }
+}
+@media (max-width: 355px) {
+  .subjects button,
+  .subjects button:first-child {
+    font-size: 11px;
+  }
+  .arcIntro .openArc {
+    padding-inline: 3px;
+    gap: 3px;
+  }
+  .openArc small {
+    font-size: 10px;
+  }
+  .app .views button {
+    font-size: 11px;
+  }
+}

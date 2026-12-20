@@ -1,0 +1,457 @@
+.cycleBlock h3 {
+  font-size: 19px;
+  margin: 8px 0;
+}
+.cycleBlock dl {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 10px 0;
+}
+.cycleBlock dl div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  position: relative;
+  padding: 4px 0 9px;
+}
+.cycleBlock dl div:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  bottom: -14px;
+  left: 4px;
+  width: 1px;
+  background: #bfcebc;
+}
+.cycleBlock dt {
+  color: var(--green);
+  font-size: 12px;
+}
+.cycleBlock dt:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: #46826a;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.cycleBlock dl div:last-child dt:before {
+  background: var(--gold);
+}
+.cycleBlock dd {
+  margin: 0;
+  color: #374d45;
+}
+.cycleBlock dl div:last-child dd {
+  color: #81552b;
+}
+.processLead {
+  margin: 14px 0;
+  padding: 17px 19px;
+  background: linear-gradient(115deg, #e7efe5, #f6f0df);
+  border-radius: 14px;
+  color: #163f36;
+  line-height: 1.75;
+}
+.processLead small {
+  color: #536b5f;
+}
+.processLead h3,
+.flow .processLead h3 {
+  font-size: clamp(19px, 3.4cqw, 25px);
+  margin: 4px 0 7px;
+  line-height: 1.5;
+}
+.processLead p,
+.readingThread p,
+.flow .processLead p {
+  font-size: 14px;
+  margin: 7px 0;
+  line-height: 1.85;
+  color: #354c43;
+}
+.processLead summary {
+  font-size: 12px;
+  color: var(--deep);
+  margin-top: 8px;
+}
+.processLead .challenge,
+.flow .challenge {
+  border-left: 2px solid #c18954;
+  color: #855429;
+  padding-left: 10px;
+  margin: 10px 0 0;
+}
+.processHeading,
+.directionKey,
+.processLinks,
+.pairPick,
+.pairPick label,
+.threadSelect,
+.measureSwitch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.processHeading {
+  margin: 16px 0 9px;
+  justify-content: space-between;
+}
+.processHeading b {
+  color: var(--deep);
+}
+.evidence {
+  margin: 8px 0;
+}
+.evidenceItem {
+  border-bottom: 1px solid var(--line);
+}
+.evidenceLine {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 9px 4px;
+}
+.evidenceLine:hover,
+.evidenceLine[aria-expanded='true'] {
+  background: #eef3e9;
+  border-radius: 8px;
+}
+.evidenceLine small,
+.evidenceLine .arrowtxt,
+.pairVoices span {
+  display: flex;
+  font-size: 12px;
+}
+.evidenceLine .arrowtxt {
+  display: inline-flex;
+  color: var(--green);
+  font-size: 13px;
+  margin-right: 10px;
+}
+.contextLines {
+  padding: 7px 12px;
+  margin: 3px 0 10px;
+  background: #fffefa;
+  border-radius: 9px;
+}
+.contextLines > button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  padding: 6px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: left;
+  color: #626f64;
+}
+.contextLines > button.current {
+  color: var(--green);
+  font-weight: bold;
+}
+.processLinks button,
+.threadSelect button,
+.processJump,
+.flowEntry {
+  color: var(--green);
+  font-size: 12px;
+  background: #eef1e9;
+  padding: 8px 10px;
+  line-height: 1.5;
+  border-radius: 8px;
+}
+.processJump,
+.flowEntry {
+  width: 100%;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.turnRail,
+.partnerList,
+.pairVoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.turnRail button,
+.partnerList button,
+.pairVoices button {
+  text-align: left;
+  background: var(--white);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  line-height: 1.65;
+  display: block;
+  font-size: 13px;
+}
+.turnRail small,
+.partnerList small {
+  display: block;
+  font-size: 11px;
+}
+.pathView .turnRail button[aria-pressed='true'],
+.flow .threadSelect button[aria-pressed='true'],
+.flow .measureSwitch button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+  border-color: var(--deep);
+}
+.turnRail button[aria-pressed='true'] small {
+  color: #deebde;
+}
+.partnerList button {
+  display: grid;
+  grid-template-columns: 33px 1fr auto;
+  gap: 9px;
+}
+.partnerList button:hover,
+.turnRail button:not([aria-pressed='true']):hover,
+.pairVoices button:hover {
+  border-color: #9ab7a6;
+}
+.pairVoices b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.pairVoices span {
+  color: #50655c;
+}
+.pairPick label {
+  gap: 6px;
+}
+.pairPick select {
+  font-size: 13px;
+}
+.pairPick .textbtn {
+  margin-left: auto;
+}
+.dyadPlot,
+.processPlot {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+.dyadPlot button,
+.processPlot button {
+  flex-direction: column;
+  border-radius: 7px;
+  background: #eff2e9;
+  padding: 6px 0;
+  gap: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+}
+.dyadPlot button[aria-pressed='true'],
+.processPlot button[aria-pressed='true'] {
+  background: #d8e9da;
+  box-shadow: inset 0 0 0 1px #8caf9a;
+}
+.dyadPlot button > span,
+.processPlot i {
+  display: flex;
+  align-items: flex-end;
+  height: 57px;
+  width: 49%;
+  gap: 1px;
+}
+.dyadPlot button > span {
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 0;
+}
+.dyadPlot button i,
+.processPlot b {
+  background: #377364;
+  width: 100%;
+  border-radius: 2px;
+}
+.dyadPlot button i + i {
+  background: #c18954;
+}
+.directionKey {
+  font-size: 12px;
+  justify-content: center;
+  margin: 12px 0;
+  gap: 14px;
+}
+.directionKey span:before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #377364;
+  margin-right: 6px;
+}
+.directionKey span + span:before {
+  background: #c18954;
+}
+.exchange {
+  line-height: 1.75;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 5px;
+}
+.exchange summary {
+  color: #375d50;
+  padding: 9px 0;
+}
+.exchange .textbtn {
+  margin-bottom: 12px;
+}
+.measureSwitch {
+  margin-bottom: 10px;
+}
+.measureSwitch button {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #eeefe6;
+  font-size: 13px;
+}
+.flow > .processHeading:first-child {
+  margin-top: 0;
+}
+.flow .studyHint {
+  margin: 6px 0;
+}
+.flow .processLead {
+  margin: 10px 0;
+}
+.flow .crossNight {
+  padding: 3px 4px 10px;
+}
+.flow .crossNight p {
+  font-size: 14px;
+  margin: 5px 0 8px;
+}
+.crossNight .processHeading {
+  margin: 5px 0 0;
+}
+.crossNight .textbtn {
+  font-size: 12px;
+}
+.flow .threadSelect {
+  gap: 5px;
+}
+.flow .threadSelect button {
+  flex: 1 1 auto;
+  padding: 7px 6px;
+}
+.flow .sectionLinks {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.flow .sectionLinks .textbtn {
+  font-size: 12px;
+}
+.flow .groupTrail {
+  margin-bottom: 18px;
+}
+.flow .groupTrail button {
+  display: grid;
+  grid-template-columns: 56px 1fr 18px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.groupTrail button[aria-pressed='true'] {
+  background: #eaf1e9;
+}
+.groupTrail small {
+  display: block;
+}
+@container (max-width:480px) {
+  .relNav button svg {
+    display: none;
+  }
+  .relationDesk .bio {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .relationDesk .bio > .face {
+    display: none;
+  }
+  .relationDesk .bio button {
+    margin: 0;
+  }
+  .processLead {
+    padding: 13px;
+  }
+  .evidenceLine {
+    gap: 7px;
+    padding-inline: 0;
+  }
+  .partnerList button {
+    display: flex;
+    justify-content: flex-start;
+    padding: 8px;
+    gap: 6px;
+  }
+  .partnerList button svg {
+    display: none;
+  }
+  .partnerList button .face {
+    width: 25px !important;
+    height: 25px !important;
+  }
+  .processHeading small {
+    font-size: 11px;
+  }
+  .pairPick,
+  .directionKey,
+  .threadSelect {
+    gap: 5px;
+  }
+  .pairPick label {
+    gap: 3px;
+  }
+  .pairPick select {
+    padding: 6px 3px;
+  }
+  .dyadPlot,
+  .processPlot {
+    gap: 2px;
+  }
+  .processPlot button,
+  .dyadPlot button {
+    font-size: 11px;
+  }
+  .measureSwitch button,
+  .threadSelect button {
+    font-size: 12px;
+  }
+  .processPlot button > span:first-child {
+    font-size: 10px;
+  }
+}
+@container (max-width:340px) {
+  .pairPick .face {
+    display: none;
+  }
+  .partnerList {
+    grid-template-columns: 1fr;
+  }
+  .turnRail button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .relNav button {
+    font-size: 12px;
+  }
+}
