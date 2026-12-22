@@ -1,0 +1,289 @@
+.exShell {
+  background: radial-gradient(ellipse at top right, #e1ebdf, transparent 48%), #f6f2e7;
+  min-height: 100dvh;
+  color: #213f39;
+  font: 14px/1.65 system-ui;
+  padding: 0 4vw 50px;
+  overflow: auto;
+  height: 100dvh;
+}
+.exWrap {
+  max-width: 1380px;
+  margin: auto;
+}
+.exShell a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.exNav,
+.exHero,
+.exTop,
+.exBusy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.exNav {
+  padding: 22px 0;
+  border-bottom: 1px solid #264f4226;
+  font-size: 13px;
+}
+.exNav a,
+.exHero span,
+.exGo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.exHero {
+  margin: 28px 0;
+}
+.exHero h1,
+.exShell h2 {
+  font-family: serif;
+  margin: 0;
+  font-weight: 600;
+}
+.exHero h1 {
+  font-size: clamp(30px, 4vw, 50px);
+  letter-spacing: 0.07em;
+}
+.exHero span {
+  border: 1px solid #24544c44;
+  padding: 7px 15px;
+  border-radius: 30px;
+}
+.exShell p {
+  color: #586e65;
+  margin: 6px 0 14px;
+  font-size: 13px;
+}
+.exGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.48fr 1fr;
+  gap: 16px;
+}
+.exBox,
+.exSpace {
+  border-radius: 24px;
+  min-width: 0;
+  padding: 22px;
+  background: #fffdf6;
+  border: 1px solid #23544724;
+}
+.exShell fieldset {
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.exBox h3 {
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  margin: 0 0 14px;
+}
+.exBox h2 {
+  margin: 24px 0 10px;
+}
+.exBox button,
+.exTop button,
+.exShell select {
+  border-radius: 10px;
+  background: #f5f3ea;
+  color: #264d42;
+  border: 1px solid #24493e27;
+  font-size: 13px;
+  padding: 7px 10px;
+  max-width: 100%;
+}
+.exBox button:is(:hover, [aria-pressed='true']),
+.exBox button.exGo {
+  background: #24574c;
+  color: #fffbe8;
+}
+.exShell select {
+  width: 100%;
+  background: white;
+  margin: 4px 0;
+}
+.exShell label {
+  font-size: 13px;
+  min-width: 0;
+}
+.exChoices,
+.exFields,
+.exStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.exBox button.exGo {
+  width: 100%;
+  padding: 13px;
+  justify-content: center;
+  font-size: 15px;
+}
+.exSpace {
+  background: radial-gradient(circle at center, #286056, #0b302b);
+  color: #fff5d9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.exSpace .vOrbit {
+  width: min(100%, 64vh);
+  margin: 36px auto;
+}
+.exFoot {
+  color: #d9e7d9;
+  padding: 15px 0;
+  border-top: 1px solid #cfe2cd42;
+}
+.exStats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 12px 0;
+}
+.exStats div {
+  font-size: 11px;
+  background: #edf2eb;
+  padding: 6px 0;
+  text-align: center;
+  border-radius: 9px;
+}
+.exStats strong {
+  display: block;
+  font-size: 16px;
+}
+.exLog {
+  height: 285px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.exLog > div {
+  font-size: 11px;
+  color: #57776d;
+  padding: 9px 0;
+  border-top: 1px solid #dbded5;
+}
+.exLog > div div {
+  font-size: 14px;
+  color: #203931;
+}
+.exResults {
+  margin-top: 16px;
+}
+.exBar {
+  display: grid;
+  grid-template-columns: 110px 80px 1fr 36px;
+  align-items: center;
+  gap: 12px;
+  margin: 9px 0;
+}
+.exBar i,
+.exBar em {
+  display: block;
+  border-radius: 10px;
+  height: 9px;
+  background: #e1e7df;
+}
+.exBar em {
+  background: #448978;
+  animation: growLab 0.65s;
+  transform-origin: left;
+}
+.exBar:first-of-type em {
+  background: #c58e59;
+}
+.exBusy {
+  margin: 10px 0;
+  animation: labWait 1s infinite alternate;
+}
+.exBox [role='alert'] {
+  color: #a54124;
+}
+.exBox hr {
+  margin: 26px 0;
+  border: 0;
+  border-top: 1px solid #e7e0d3;
+}
+.exShell summary {
+  cursor: pointer;
+}
+.exShell :disabled {
+  opacity: 0.62;
+}
+.exComparison {
+  overflow: auto;
+  max-height: 350px;
+  margin-bottom: 22px;
+}
+.exComparison table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: center;
+}
+.exComparison td,
+.exComparison th {
+  padding: 7px 12px;
+  border-bottom: 1px solid #24493e1f;
+}
+.exComparison tr[aria-selected='true'] {
+  background: #e6efe8;
+}
+@keyframes growLab {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes labWait {
+  to {
+    opacity: 0.58;
+  }
+}
+@media (max-width: 1100px) {
+  .exGrid {
+    grid-template-columns: 1fr 1.45fr;
+  }
+  .exBoard {
+    grid-column: 1/-1;
+  }
+  .exStats {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (max-width: 750px) {
+  .exGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exHero {
+    display: block;
+    margin: 15px 0;
+  }
+  .exNav span {
+    display: none;
+  }
+  .exStats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .exBox,
+  .exSpace {
+    padding: 16px;
+  }
+  .exBar {
+    grid-template-columns: 87px 58px 1fr 28px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .exSpace .vOrbit {
+    margin: 25px auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exShell * {
+    animation: none !important;
+  }
+}

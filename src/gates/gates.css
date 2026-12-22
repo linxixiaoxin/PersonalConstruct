@@ -1,0 +1,361 @@
+.gt {
+  --gold: #914016;
+  --rule: #d7d5cc;
+  --muted: #475663;
+  font-size: 15px;
+  min-height: 100dvh;
+  color: #182e39;
+  background:
+    radial-gradient(ellipse at top right, #fff2d9, transparent 60%), #f7f6f1;
+  line-height: 1.65;
+}
+.gt1 {
+  --gold: #08625f;
+}
+.gt2 {
+  --gold: #893369;
+}
+.gtWrap {
+  width: min(1110px, 92%);
+  margin: auto;
+}
+.gt button,
+.gt a {
+  color: inherit;
+  text-decoration: none;
+}
+.gt button:not(:disabled):hover,
+.gt a:hover,
+.gt button[aria-pressed='true'],
+.gt em,
+.gt .gtLink {
+  color: var(--gold);
+}
+.gtTop,
+.gtTop b,
+.gtTop a,
+.gtNav,
+.gtStats,
+.gtStats span,
+.gtLine,
+.gtFace,
+.gtRealms,
+.gtList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gtTop {
+  padding: 24px 0;
+  color: var(--muted);
+}
+.gtTop b {
+  color: var(--gold);
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-right: 12px;
+}
+.gtTop a {
+  margin-left: auto;
+}
+.gtNav {
+  gap: 34px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4px;
+}
+.gtNav button {
+  padding: 10px 0 14px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.gtNav button[aria-pressed='true'] {
+  border-color: currentColor;
+}
+.gtStats {
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  padding: 16px 0;
+  font-size: 13px;
+}
+.gtStats b {
+  margin-right: auto;
+  color: #203746;
+}
+.gtStats span {
+  gap: 4px;
+}
+.gtHero {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  min-height: clamp(325px, 35vw, 414px);
+  display: flex;
+  align-items: center;
+}
+.gtHero > div {
+  padding: 38px 5%;
+  width: 47%;
+}
+.gt .horizon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.gt .gtDrive {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #16635c;
+  color: #fff;
+  padding: 12px 17px;
+  border-radius: 12px;
+  margin: 4px 12px 6px 0;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #103d37;
+}
+.gt .gtDrive:hover { color: white; background: #25786f; }
+.gt h1,
+.gt h2 {
+  font-family: var(--serif);
+  letter-spacing: 0.05em;
+  color: #162f40;
+}
+.gt h1 {
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+.gt h2 {
+  font-size: 26px;
+  margin: 6px 0 12px;
+}
+.gt h3 {
+  font-size: 15px;
+  margin: 16px 0 10px;
+}
+.gt p,
+.gt blockquote {
+  color: #334755;
+  line-height: 1.9;
+  margin: 8px 0 14px;
+}
+.gtHero p {
+  font-size: 15px;
+  color: #233842;
+}
+.gt blockquote {
+  padding: 10px 16px;
+  border-left: 2px solid var(--gold);
+  background: #faf5ea;
+}
+.gt em {
+  letter-spacing: 0.12em;
+  font: normal 14px monospace;
+}
+.gt .gtStart,
+.gt .gtGold {
+  background: var(--gold);
+  color: #fff;
+  border-radius: 9px;
+  font-weight: bold;
+}
+.gt .gtStart {
+  padding: 12px 22px;
+  margin: 12px 0;
+  gap: 24px;
+}
+.gt .gtStart:hover,
+.gt .gtGold:not(:disabled):hover {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+  background: white;
+}
+.gtRealms {
+  margin: 16px 0;
+}
+.gtRealms button,
+.gtFace,
+.gtAction,
+.gtPaths button,
+.gt input {
+  border: 1px solid var(--rule);
+  background: #fffefa;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 14px;
+  flex: 1;
+}
+.gtRealms button {
+  font-size: 16px;
+}
+.gt button[aria-pressed='true']:not(.gtNav button),
+.gtAction:not(:disabled):hover {
+  border-color: var(--gold);
+  background: #fff4de;
+}
+.gt small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.gt .gtGold:not(:disabled):not(:hover) small {
+  color: #fff;
+}
+.gtGrid {
+  display: grid;
+  grid-template-columns: 1.23fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.gt section {
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 15px;
+  border: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.gtLine {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.gtLine small {
+  margin-left: auto;
+}
+.gtList {
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.gtAction {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 3px;
+  flex-basis: 185px;
+}
+.gt button:disabled {
+  opacity: 1;
+  color: #53606a;
+  background: #edf0ef;
+  border-style: dashed;
+}
+.gtFace {
+  flex-basis: 170px;
+}
+.gtFace strong {
+  border-radius: 50%;
+  padding: 6px 11px;
+  background: #f8efdb;
+  color: var(--gold);
+}
+.gtPaths {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.gtPaths button {
+  justify-content: center;
+  padding: 12px;
+}
+.gtProfile {
+  position: sticky;
+  top: 10px;
+}
+.gtFoot {
+  color: var(--muted);
+  padding: 20px 0 40px;
+  font-size: 13px;
+}
+.gt [role='alert'] {
+  color: #943321;
+}
+@media (max-width: 800px) {
+  .gtNav {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .gtNav button {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .gtGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .gtGrid section {
+    width: 100%;
+  }
+  .gtProfile {
+    order: -1;
+    position: static;
+  }
+  .gtHero {
+    display: block;
+    background: #fffaf0;
+  }
+  .gtHero > div {
+    width: 100%;
+    padding: 10px 20px 18px;
+  }
+  .gt .horizon {
+    position: relative;
+    display: block;
+    height: 200px;
+    width: 150%;
+    margin-left: -50%;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .gt h1 {
+    margin: 6px 0;
+  }
+  .gtHero p {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .gtRealms button {
+    padding: 10px 2px;
+    font-size: 14px;
+    justify-content: center;
+    text-align: center;
+  }
+  .gtRealms svg {
+    display: none;
+  }
+  .gtRealms small {
+    font-size: 13px;
+  }
+  .gtTop {
+    font-size: 13px;
+    padding: 14px 0;
+  }
+  .gtTop b {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+  .gtStats {
+    gap: 4px 12px;
+    font-size: 13px;
+  }
+  .gtStats b {
+    width: 100%;
+  }
+  .gt section {
+    padding: 16px;
+  }
+  .gtPaths button {
+    padding: 9px 4px;
+  }
+  .gtList .gtFace {
+    flex-basis: 145px;
+    padding: 8px;
+    gap: 6px;
+  }
+}

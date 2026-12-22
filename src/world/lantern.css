@@ -1,0 +1,256 @@
+.lnRoom {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 10%, #ddae72, transparent 45%),
+    linear-gradient(#514337, #5c4e40 40%, #453932 41%, #271f20);
+  color: #f6e8c8;
+  container-type: size;
+  box-shadow: inset 0 0 80px #20191b80;
+}
+.lnRoom:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #0c1c30;
+  opacity: var(--depth);
+  transition: opacity 2s;
+}
+.lnWindow {
+  position: absolute;
+  right: 8%;
+  top: -2%;
+  width: 26%;
+  height: 35%;
+  border: 6px solid #423226;
+  background: linear-gradient(#172e40, #608288);
+  display: flex;
+  overflow: hidden;
+}
+.lnWindow i {
+  flex: 1;
+  border-right: 3px solid #463429;
+  background: repeating-linear-gradient(
+    107deg,
+    transparent 0 21px,
+    #baf0fc33 22px,
+    transparent 23px 47px
+  );
+  background-size: 100% 170px;
+  animation: lnDrips 2s linear infinite;
+}
+.lnWindow i:nth-child(2) {
+  animation-duration: 1.4s;
+}
+.lnRoom[data-rain='true'] i {
+  filter: brightness(1.4);
+}
+.lnLight {
+  position: absolute;
+  top: -6%;
+  left: 44%;
+  width: 12%;
+  height: 14%;
+  background: #ffdb87;
+  clip-path: polygon(24% 0, 76% 0, 100% 90%, 60% 100%, 40% 100%, 0 90%);
+}
+.lnRoom .lnRain,
+.lnTime {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  background: #182324bc;
+  padding: 6px 12px;
+  color: #ffebbd;
+  border-radius: 18px;
+  z-index: 95;
+  font-size: 12px;
+}
+.lnTime {
+  left: 3%;
+  right: auto;
+}
+.lnMat {
+  position: absolute;
+  inset: 32% 5% 5%;
+  border-radius: 100%;
+  background: repeating-radial-gradient(
+    ellipse,
+    #815242 0 20px,
+    #87624c 21px 23px,
+    #875445 24px 45px
+  );
+  border: 6px double #bb956d;
+  box-shadow: 0 8px 14px #1c1c1c77;
+}
+.lnTea {
+  position: absolute;
+  left: 43%;
+  top: 61%;
+  background: #473024;
+  font-size: 3cqw;
+  width: 15%;
+  border-radius: 50%;
+  text-align: center;
+  box-shadow: 0 9px #322620;
+}
+.lnRoom .lnActor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #feebce;
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  transition:
+    left 1.1s,
+    top 1.1s;
+  opacity: 1;
+  background: none;
+  border: none;
+}
+.lnActor span {
+  font-size: clamp(10px, 1.8cqw, 14px);
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 14px;
+  padding: 1px 6px;
+  background: #1c2224e6;
+}
+.lnActor:is([data-on='true'], [aria-pressed='true'], :hover) span {
+  color: #342e26;
+  background: #ffe39e;
+}
+.lnActor[data-on='true'] svg {
+  filter: drop-shadow(0 0 8px #ffc956aa);
+}
+.cwRoom .lnRoom .lnActor svg.lnFigure {
+  display: block !important;
+  height: clamp(46px, 14cqw, 23cqh);
+  min-height: 44px;
+  max-width: 100%;
+}
+.cwRoom .lnRoom button.lnRain {
+  color: #fff2ca;
+  background: #132d31;
+}
+.lnFigure {
+  width: 100%;
+  max-height: 23cqh;
+  overflow: visible;
+}
+.lnHead,
+.lnOccupant {
+  transition:
+    transform 0.55s,
+    opacity 1.5s;
+  transform-origin: 55px 53px;
+}
+.lnFigure[data-empty='true'] .lnOccupant {
+  opacity: 0;
+  transform: translateY(-32px);
+}
+.lnTorso {
+  transform-origin: 55px 103px;
+  animation: lnBreath 4s infinite ease-in-out var(--delay);
+}
+.lnBlink {
+  transform-origin: 55px 34px;
+  animation: lnEyes 5.1s infinite var(--delay);
+}
+.lnSpeaking {
+  animation: lnVoice 0.32s infinite alternate;
+}
+.lnRaise,
+.lnTalkHand {
+  transform-origin: 89px 86px;
+  animation: lnReach 1.9s infinite alternate;
+}
+.lnTalkHand {
+  animation-duration: 1s;
+}
+.lnLine {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 53%;
+  z-index: 90;
+  background: #192c2ad9;
+  color: #fff6df;
+  padding: 14px 18px;
+  border: 1px solid #eed79945;
+  box-shadow: 0 6px 20px #170d0b33;
+  border-radius: 14px;
+  font: clamp(13px, 2.1cqw, 19px)/1.75 serif;
+  max-height: 30%;
+  overflow: auto;
+  animation: vFade 0.5s;
+}
+.lnLine b {
+  color: #fcd591;
+}
+@keyframes lnEyes {
+  0%,
+  91%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes lnBreath {
+  0%,
+  100% {
+    transform: rotate(var(--lean));
+  }
+  50% {
+    transform: scaleY(1.032) rotate(var(--lean));
+  }
+}
+@keyframes lnVoice {
+  to {
+    stroke-width: 5;
+  }
+}
+@keyframes lnReach {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(62deg);
+  }
+}
+@keyframes lnDrips {
+  to {
+    background-position: 0 170px;
+  }
+}
+@container (max-width:520px) {
+  .lnRoom .lnActor {
+    min-width: 16%;
+  }
+  .lnLine {
+    padding: 8px;
+    width: 54%;
+  }
+  .lnRoom .lnRain,
+  .lnTime {
+    top: 1%;
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lnRoom * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

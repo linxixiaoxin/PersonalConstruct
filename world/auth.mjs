@@ -8,10 +8,8 @@ const issuer = 'https://auth.openai.com',
 const grant = 'chatgpt.tokens.use.direct',
   scope = 'openid profile email offline_access resource.invoke ' + grant
 const nonce = () => randomBytes(32).toString('base64url')
-export class PublicError extends Error {}
-export function ensure(value, message = '请求格式不正确') {
-  if (!value) throw new PublicError(message)
-}
+import { PublicError, ensure } from './errors.mjs'
+export { PublicError, ensure }
 export function atomic(file, data) {
   const tmp = file + '.' + randomUUID() + '.tmp'
   writeFileSync(tmp, data, { flag: 'wx', mode: 0o600 })

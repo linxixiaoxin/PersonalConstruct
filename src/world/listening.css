@@ -1,0 +1,188 @@
+.cwListening,
+.cwRecipients,
+.cwVoice,
+.cwPicker footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #46685c;
+}
+.cwListening {
+  flex-wrap: wrap;
+  padding: 9px var(--chatpad);
+}
+.cwListening button,
+.cwSendTo .cwAudience,
+.cwPicker button,
+.cwSend .cwMic {
+  border-radius: 8px;
+  padding: 5px 8px;
+  background: #f2f1e9;
+  color: #456455;
+  gap: 4px;
+}
+.cwListening button[aria-pressed='true'],
+.cwPicker button[aria-pressed='true'],
+.cwSendTo .cwAudience {
+  background: #e2efe5;
+  color: #185747;
+}
+.cwInnerNote {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #685032;
+  line-height: 1.65;
+}
+.cwInnerNote b {
+  font-size: 11px;
+  margin-right: 6px;
+  background: #f2e6cf;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.cwWho {
+  gap: 6px;
+}
+.cwWho button:first-child {
+  margin-right: auto;
+  min-width: 0;
+  text-align: left;
+}
+.cwWho button:not(:first-child) {
+  flex: none;
+  padding: 4px;
+}
+.cwPair {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-align: left;
+}
+.cwPair svg {
+  flex: none;
+}
+.cwCenter .cwFocus {
+  max-width: 100%;
+  max-height: 12cqh;
+  overflow: auto;
+  align-items: flex-start;
+}
+.cwBox {
+  position: relative;
+}
+.cwSendTo {
+  flex-wrap: wrap;
+}
+.cwSendTo .cwAudience {
+  margin-left: 0;
+  max-width: 56%;
+  overflow-wrap: anywhere;
+}
+.cwPicker {
+  position: absolute;
+  inset: auto 0 calc(100% - 5px);
+  z-index: 6;
+  background: #fffef9;
+  border: 1px solid #d6dfd4;
+  border-radius: 14px;
+  box-shadow: 0 9px 32px #16322a1f;
+  padding: 12px;
+}
+.cwPicker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 31dvh;
+  overflow: auto;
+}
+.cwPicker button {
+  font-size: 13px;
+  min-height: 34px;
+  overflow-wrap: anywhere;
+}
+.cwPicker button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #5e8a72;
+}
+.cwPicker footer,
+.cwRecipients {
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.cwPicker footer button,
+.cwSend .cwMic {
+  background: #dfede3;
+  color: #145745;
+}
+.cwRecipients {
+  overflow-wrap: anywhere;
+}
+.cwRecipients button,
+.cwVoice button {
+  flex: none;
+  color: #905b26;
+}
+.cwVoice {
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+.cwVoice select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  max-width: 100%;
+}
+.cwVoice small {
+  font-size: 11px;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 80px;
+  overflow-wrap: anywhere;
+  max-height: 65px;
+  overflow: auto;
+}
+.cwSend .cwMic.active {
+  color: #9d3f29;
+  background: #f7dfd6;
+}
+@media (max-width: 410px), (min-width: 761px) and (max-width: 1150px) {
+  .cwListening {
+    gap: 4px;
+  }
+  .cwListening button {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .cwSend {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .cwSend .cwPrimary {
+    padding: 6px 10px;
+  }
+  .cwSendTo {
+    font-size: 11px;
+  }
+}
+.crWrap .cwListening {
+  padding: 5px 0;
+}
+.crWrap .cwVoice {
+  margin: 8px 0;
+}
+.crWrap .cwMic {
+  font-size: 13px;
+  color: #185747;
+  gap: 5px;
+}
+.crWrap .cwRow {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.crWrap .crFeed article {
+  overflow-wrap: anywhere;
+}
+.crWrap .crFeed small button {
+  vertical-align: middle;
+  margin-left: 8px;
+}

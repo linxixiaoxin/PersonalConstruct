@@ -10,11 +10,19 @@ export type Account = {
   uses: number
   tokens: number
 }
-export type Choice = { id: string; label: string }
+export type Choice = { id: string; label: string; provider?: string }
 export type Seat = 'me' | 'pal'
 export type Both = Record<Seat, string>
+export const online =
+  !['localhost', '127.0.0.1'].includes(location.hostname) ||
+  new URLSearchParams(location.search).has('online')
 export type Data = {
+  result?: unknown
+  guest?: boolean
+  ticket?: string
+  player?: import('./Player').Player
   world: World
+  append?: { beat: World['log'][number]; updated: number }
   saves: SaveInfo[]
   accounts: Account[]
   url: string
@@ -22,18 +30,25 @@ export type Data = {
   confirmed: boolean
 }
 export type Action = (op: string, p?: object) => Promise<World | undefined>
+let identity: string | undefined
 export async function api(op: string, p: object = {}, signal?: AbortSignal): Promise<Data> {
-  const r = await fetch('/world/' + op, {
+  const r = await fetch((online ? '/play/' : '/world/') + op, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(p),
+    body: JSON.stringify(online ? { ...p, identity } : p),
     signal,
   })
   const data = await r.json().catch(() => ({ error: '请从完整工程的启动网页程序打开互动现场。' }))
+  if (data.player) identity = data.player.name
+  if (data.guest && op !== 'status') {
+    location.reload()
+    throw Error('请重新登录')
+  }
   if (!r.ok || data.error) throw Error(data.error || '请检查本机服务。')
   return data
 }
-export const nameOf = (w: World, id?: string) => w.people.find((p) => p.id === id)?.name || '全组'
+export const nameOf = (w: Pick<World, 'people'>, id?: string) =>
+  w.people.find((p) => p.id === id)?.name || '全组'
 export function Portrait({ person, size = 36 }: { person?: Role; size?: number }) {
   if (!person) return <UsersRound size={20} />
   return person.player ? (
@@ -59,12 +74,24 @@ export function Effect({ change }: { change: Change }) {
     </span>
   )
 }
-export function Pair({ w, from, to }: { w: World; from: string; to: string }) {
+export const audienceName = (w: World, to: string, recipients?: string[]) =>
+  recipients?.map((id) => nameOf(w, id)).join('、') || nameOf(w, to)
+export function Pair({
+  w,
+  from,
+  to,
+  recipients,
+}: {
+  w: World
+  from: string
+  to: string
+  recipients?: string[]
+}) {
   return (
     <b className="cwPair">
       {nameOf(w, from)}
       <ArrowRight size={13} />
-      {nameOf(w, to)}
+      {audienceName(w, to, recipients)}
     </b>
   )
 }

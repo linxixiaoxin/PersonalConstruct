@@ -1,0 +1,198 @@
+.cw .nightModes a.circleEntry {
+  background: #175345;
+  color: white;
+  font-weight: 700;
+}
+.crWrap {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px 18px 64px;
+  overflow-wrap: anywhere;
+}
+.crWrap h1 {
+  margin: 24px 0 12px;
+}
+.crWrap small,
+.crWrap p {
+  font-size: 13px;
+  color: #546d65;
+  margin: 10px 0;
+}
+.crWrap h1 small {
+  letter-spacing: 0.1em;
+  color: #97652a;
+}
+.crWrap [role='alert'] {
+  color: #a44225;
+}
+.crWrap .cwRow {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.crGrid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 18px;
+  align-items: start;
+}
+.crWrap label {
+  display: block;
+  margin: 16px 0;
+}
+.crWrap input,
+.crWrap textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+}
+.crWrap > label {
+  max-width: 380px;
+}
+.crCast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 18px;
+}
+.crWrap .crCast button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #deded1;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.crCast button[aria-pressed='true'] {
+  background: #dcebe4;
+  border-color: #357662;
+}
+.crFeed {
+  height: clamp(210px, 35vh, 480px);
+  overflow: auto;
+  margin-top: 12px;
+  background: #f7f6ef;
+  padding: 14px;
+  border-radius: 14px;
+}
+.crFeed article {
+  margin: 8px 0;
+  padding: 10px 14px;
+  background: white;
+  border-radius: 12px;
+  width: fit-content;
+  max-width: 92%;
+  white-space: pre-wrap;
+}
+.crFeed .crSelf {
+  margin-left: auto;
+  background: #dcebe4;
+}
+@media (max-width: 700px) {
+  .crGrid {
+    grid-template-columns: 1fr;
+  }
+  .crWrap {
+    padding: 14px 10px 42px;
+  }
+  .crWrap .cwPane {
+    padding: 14px;
+  }
+  .crCast button {
+    font-size: 12px;
+  }
+}
+.cw .crList {
+  margin: 18px 0;
+}
+.cw .crList a,
+.crTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+}
+.cw .crList a {
+  border-bottom: 1px solid #e1e7e1;
+}
+.crList a b {
+  white-space: nowrap;
+}
+.crList small,
+.crTie small {
+  display: block;
+  color: #5a7569;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.crTabs button {
+  padding: 8px 12px;
+  border-radius: 9px;
+}
+.crTabs button[aria-pressed='true'],
+.crMilestones button[aria-pressed='true'] {
+  background: #195448;
+  color: white;
+}
+.crOnline,
+.crOffline {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #b7c1bc;
+}
+.crOnline {
+  background: #1d9a63;
+  box-shadow: 0 0 0 3px #24996418;
+}
+.crHistory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 12px 0;
+}
+.crHistory > div {
+  min-width: 0;
+}
+.crHistory svg {
+  width: 100%;
+  max-height: 340px;
+}
+.crHistory input {
+  accent-color: #175345;
+}
+.crHistory article,
+.crRest {
+  padding: 16px;
+  background: #f5f0e6;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+.crMilestones {
+  overflow: auto;
+  max-height: 320px;
+}
+.crHistory button.crTie,
+.crMilestones button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+  border-bottom: 1px solid #e0e6df;
+  border-radius: 8px;
+}
+.crWrap .crCast button:disabled {
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .crHistory {
+    grid-template-columns: 1fr;
+  }
+  .crTabs button {
+    padding: 7px;
+    font-size: 13px;
+  }
+}

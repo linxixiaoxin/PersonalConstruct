@@ -1,4 +1,7 @@
-import { useEffect, useState, useRef } from 'react'
+import './circle.css'
+import { readPreset } from './preset'
+import { Entrance, Profile, type Player } from './Player'
+import { useEffect, useState, useRef, lazy, Suspense } from 'react'
 import {
   AudioLines,
   BookOpen,
@@ -15,10 +18,11 @@ import {
 import { read, save } from '../model'
 import { stateOf } from './engine'
 import { setup } from './seed'
-import { api, nameOf } from './shared'
+import { online, api, nameOf } from './shared'
 import type { Account, Both, Choice, Data, Seat } from './shared'
 import type { World, SaveInfo } from './engine'
 import { Live } from './Live'
+import './nights.css'
 import { Inspect, Replay } from './Inspect'
 import { Settings } from './Settings'
 import { Theatre } from '../lab/Theatre'
@@ -27,6 +31,10 @@ import { Observe } from '../lab/Observe'
 import './world.css'
 import '../lab/lab.css'
 
+const CircleRoom = lazy(() => import('./CircleRoom').then((m) => ({ default: m.CircleRoom })))
+const Nights = lazy(() => import('./Nights').then((m) => ({ default: m.Nights })))
+const Ensemble = lazy(() => import('./Ensemble').then((m) => ({ default: m.Ensemble })))
+const Studio = lazy(() => import('./Studio').then((m) => ({ default: m.Studio })))
 const nav = [
   ['live', '团体现场', CircleDot],
   ['cases', '案例剧场', Drama],
@@ -37,9 +45,15 @@ const nav = [
 ] as const
 const query = () => new URLSearchParams(location.hash.slice(1))
 function tab() {
+  if (online && query().get('world') === 'circle') return 'circle'
+  if (query().get('world') === 'studio') return 'studio'
+  if (online && query().get('world') === 'ensemble') return 'ensemble'
+  if (online && query().get('world') === 'mine') return 'mine'
+  if (query().get('world') === 'story') return 'story'
   if (query().get('world') === 'observe') return 'observe'
   return nav.find((x) => x[0] === query().get('world'))?.[0] || 'live'
 }
+type ApiSession = { model: string; limit: number; calls: number; started: number }
 const blank: Both = { me: '', pal: '' }
 function activeDraft(id: string): Both {
   try {
@@ -50,6 +64,7 @@ function activeDraft(id: string): Both {
 }
 const error = (e: unknown) => (e instanceof Error ? e.message : '本机服务暂时不可用。')
 export function WorldApp() {
+  const [player, setPlayer] = useState<Player | null>()
   const [w, world] = useState<World>(),
     [saves, records] = useState<SaveInfo[]>([]),
     [msg, issue] = useState(query().get('issue') || '')
@@ -58,8 +73,16 @@ export function WorldApp() {
   const [view, page] = useState<string>(tab),
     [at, seek] = useState(0),
     [start, pair] = useState(['Z', 'X'])
+  const [role, play] = useState('')
+  const [weights, setWeights] = useState(readPreset)
+  useEffect(() => {
+    const update = () => setWeights(readPreset())
+    window.addEventListener('storage', update)
+    return () => window.removeEventListener('storage', update)
+  }, [])
+  const pilot = role && role !== 'watch' ? role : undefined
   const [seat, sit] = useState<Seat>('me'),
-    [ids, bind] = useState<Both>(() => read('seats', blank)),
+    [ids, bind] = useState<Both>(() => (online ? { me: 'me', pal: 'pal' } : read('seats', blank))),
     [accounts, users] = useState<Account[]>([])
   const [model, setModel] = useState(''),
     [models, options] = useState<Choice[]>([]),
@@ -67,27 +90,52 @@ export function WorldApp() {
   const [busy, lock] = useState(false),
     [thinking, think] = useState(false),
     [remaining, count] = useState(0),
+    [listening, quiet] = useState<'off' | 'active' | 'held'>('off'),
+    [apiSession, setSession] = useState<ApiSession | null>(null),
+    [requestLimit, setLimit] = useState(0),
+    [finishedLimit, setFinishedLimit] = useState(0),
+    [narrating, narrate] = useState(false),
     [cap, max] = useState(6),
     [delay, gap] = useState(7)
   const [dialog, show] = useState(''),
     [drafts, write] = useState<Both>(blank)
+  const latest = useRef<World | undefined>(undefined)
   const control = useRef<AbortController | null>(null),
+    recording = useRef<Promise<Data> | null>(null),
     saving = useRef(false)
   const account = accounts.find((x) => x.id === ids[seat])
   const dual = w?.people.some((p) => p.id === 'pal')
+  const selected = models.find((m) => m.id === model)
+  const preference = online ? 'online-model-' + player?.name : 'choice-' + account?.id
   const ready =
     !!account?.enabled &&
     !!model &&
     (!dual ||
       (ids.me !== ids.pal &&
         accounts.some((x) => x.enabled && x.id === ids[seat === 'pal' ? 'me' : 'pal'])))
-  function stop() {
-    count(0)
-    if (control.current) {
+  function cancelGeneration() {
+    // Only the last, fast write is allowed to finish once a player intervenes.
+    if (control.current && !recording.current) {
       control.current.abort()
       control.current = null
       think(false)
     }
+  }
+  function stop() {
+    count(0)
+    setFinishedLimit(0)
+    quiet('off')
+    setSession(null)
+    cancelGeneration()
+  }
+  function interrupt() {
+    if (listening === 'off') return stop()
+    cancelGeneration()
+    if (apiSession?.limit && apiSession.calls >= apiSession.limit && !recording.current) {
+      stop()
+      return
+    }
+    quiet('held')
   }
   function go(v: string) {
     stop()
@@ -108,6 +156,7 @@ export function WorldApp() {
   }
   function switchSeat(s: Seat) {
     stop()
+    play('')
     sit(s)
     setModel('')
     options([])
@@ -122,10 +171,12 @@ export function WorldApp() {
     if (r.accounts) users(r.accounts)
     const v = r.world
     if (!v) return
+    latest.current = v
     world(v)
-    save('activeWorld', v.id)
+    if (!online) save('activeWorld', v.id)
     seek(v.log.length)
     if (reset) {
+      play('')
       sit('me')
       write(activeDraft(v.id))
     }
@@ -146,9 +197,18 @@ export function WorldApp() {
     async function load() {
       try {
         const status = await api('status')
+        if (status.guest) {
+          setPlayer(null)
+          return
+        }
+        setPlayer(status.player)
         records(status.saves)
-        const stored = read('activeWorld', '')
-        const current = status.saves.find((x) => x.id === stored) || status.saves[0]
+        const stored = online ? '' : read('activeWorld', '')
+        const linked = query().get('fromLife')
+        const current =
+          status.saves.find((x) => x.id === linked) ||
+          status.saves.find((x) => x.id === stored) ||
+          status.saves[0]
         const r = current
           ? await api('get', { id: current.id })
           : await api('create', { demo: true, setup: setup() })
@@ -204,9 +264,7 @@ export function WorldApp() {
         .then((d) => {
           if (!current) return
           options(d.models)
-          setModel(
-            d.models.find((m) => m.id === read('choice-' + account.id, ''))?.id || d.models[0].id,
-          )
+          setModel(d.models.find((m) => m.id === read(preference, ''))?.id || d.models[0]?.id || '')
         })
         .catch((e) => {
           if (current) issue(error(e))
@@ -218,12 +276,25 @@ export function WorldApp() {
   }, [account?.id, account?.enabled, reload, seat])
   async function act(op: string, p: object = {}) {
     if (saving.current) return
-    stop()
+    const interjection = op === 'say' && listening !== 'off'
+    if (!interjection) stop()
     lock(true)
     saving.current = true
     issue('')
     try {
-      const r = await api(op, { id: w?.id, rev: w?.log.length, seat, ...p })
+      // A listen request may have committed on the server just as the player pressed Enter.
+      // Serialize the two writes and use the confirmed revision, keeping the draft on failure.
+      // React may still be painting the previous revision after the save resolves.
+      const current = recording.current ? (await recording.current).world : (latest.current ?? w)
+      const r = await api(op, {
+        id: current?.id,
+        rev: current?.log.length,
+        seat,
+        pilot,
+        tuning: readPreset(),
+        ...p,
+        ...(op === 'night' ? { model, accounts: ids } : {}),
+      })
       if (op === 'login') {
         location.assign(r.url)
         return
@@ -231,6 +302,7 @@ export function WorldApp() {
       if (op === 'logout' && !r.confirmed)
         issue('本机凭据已移除，未确认远端撤销，请在 ChatGPT 设置中检查授权。')
       accept(r, op === 'get' || op === 'create' || op === 'fork')
+      if (interjection) quiet((mode) => (mode === 'held' ? 'active' : mode))
       return r.world
     } catch (e) {
       issue(error(e))
@@ -239,45 +311,135 @@ export function WorldApp() {
       lock(false)
     }
   }
-  async function next(auto = false) {
+  async function next(auto = false, continuous = false, session = apiSession) {
     if (!w || control.current || saving.current || document.hidden) return
-    if (!ready) {
+    const live = continuous ? session : null
+    if (live && live.limit && live.calls >= live.limit) return stop()
+    if ((!continuous || live) && !ready) {
+      stop()
       show('connect')
       return
     }
     const c = new AbortController()
+    setFinishedLimit(0)
     control.current = c
+    if (continuous) quiet('active')
     think(true)
     issue('')
     try {
-      const r = await api(
-        'next',
-        { id: w.id, rev: w.log.length, seat, accounts: ids, model },
+      const base = { id: w.id, rev: w.log.length, seat, pilot, tuning: readPreset() }
+      let ticket: string | undefined
+      if (live) {
+        setSession({ ...live, calls: live.calls + 1, started: Date.now() })
+        const data = await api('propose', { ...base, accounts: ids, model: live.model }, c.signal)
+        if (control.current !== c || c.signal.aborted || document.hidden) return
+        if (!data.ticket) throw Error('未收到模型回复，已暂停 API 静听。')
+        ticket = data.ticket
+      }
+      const request = api(
+        live ? 'accept-turn' : continuous ? 'listen' : 'next',
+        { ...base, ...(continuous ? { incremental: true, ticket } : { accounts: ids, model }) },
         c.signal,
+      ).then((data) =>
+        data.append
+          ? {
+              ...data,
+              world: { ...w, updated: data.append.updated, log: [...w.log, data.append.beat] },
+            }
+          : data,
       )
+      if (continuous) recording.current = request
+      const r = await request
       if (control.current !== c) return
       accept(r)
-      if (auto) count((v) => Math.max(0, v - 1))
+      if (auto && !continuous) count((v) => Math.max(0, v - 1))
+      if (live?.limit && live.calls + 1 >= live.limit) {
+        setFinishedLimit(live.limit)
+        setSession(null)
+        quiet('off')
+      }
     } catch (e) {
       if (control.current === c) {
-        issue(error(e))
+        issue(live ? 'API 静听已暂停。' + error(e).replace('API 静听已暂停。', '') : error(e))
+        setSession(null)
+        quiet('off')
         count(0)
       }
     } finally {
       if (control.current === c) {
         think(false)
+        recording.current = null
         control.current = null
       }
     }
   }
   useEffect(() => {
-    if (!remaining || thinking || view !== 'live' || !ready || busy) return
-    const timer = setTimeout(() => void next(true), delay * 1000)
+    const continuous = listening === 'active'
+    if (
+      !w ||
+      thinking ||
+      narrating ||
+      view !== 'live' ||
+      busy ||
+      (!continuous && (!remaining || !ready))
+    )
+      return
+    const previous = w.log.at(-1)
+    const pace =
+      previous?.who === (pilot || seat)
+        ? 1800
+        : Math.min(
+            9500,
+            3200 +
+              (previous?.body.length || 0) * 85 +
+              (previous?.scene?.phase === 'close' ? 1050 : 0),
+          )
+    const ratePause = apiSession ? Math.max(0, apiSession.started + 6300 - Date.now()) : 0
+    const timer = setTimeout(
+      () => void next(true, continuous),
+      continuous ? Math.max(pace, ratePause) : delay * 1000,
+    )
     return () => clearTimeout(timer)
-  }, [remaining, thinking, view, ready, busy, w, delay])
+  }, [remaining, thinking, view, ready, busy, w, delay, listening, narrating, seat, apiSession])
   useEffect(() => {
-    document.title = (nav.find((r) => r[0] === view)?.[1] || '现场观察手记') + ' · 团体观察室'
+    document.title =
+      (nav.find((r) => r[0] === view)?.[1] ||
+        (
+          {
+            story: '忘忧十二夜',
+            circle: '多人围坐',
+            studio: '剧本工坊',
+            ensemble: '多人围坐',
+            mine: '我的进度',
+          } as Record<string, string>
+        )[view] ||
+        '现场观察手记') + ' · 团体观察室'
   }, [view])
+  if (online && player === null && view !== 'story')
+    return <Entrance circle={view === 'circle'} invited={params.has('invite')} />
+  if (view === 'circle' && player)
+    return (
+      <Suspense fallback={<div className="cwWaiting">正在入座…</div>}>
+        <CircleRoom
+          key={route}
+          user={player.name}
+          model={model}
+          invite={params.get('invite') || ''}
+        />
+      </Suspense>
+    )
+  if (view === 'studio' || (view === 'ensemble' && player))
+    return (
+      <Suspense fallback={<div className="cwWaiting">正在入座…</div>}>
+        {view === 'studio' ? <Studio /> : <Ensemble />}
+      </Suspense>
+    )
+  if (view === 'story' && (!online || player !== undefined))
+    return (
+      <Suspense fallback={<div className="cwWaiting">正在入座…</div>}>
+        <Nights cloud={player?.story} sync={(story) => player && setPlayer({ ...player, story })} />
+      </Suspense>
+    )
   if (!w && msg && (view === 'library' || view === 'cases'))
     return (
       <div className="cw">
@@ -301,7 +463,11 @@ export function WorldApp() {
         {msg && (
           <>
             <p>{msg}</p>
-            <p>互动现场需要本机服务。静态版可以进入剧场、知识库或书架。</p>
+            <p>
+              {online
+                ? '请检查网络连接后重试。'
+                : '互动现场需要本机服务。静态版可以进入剧场、知识库或书架。'}
+            </p>
             <a href="/#world=cases">案例剧场</a>
             <a href="/#world=library">动力知识库</a>
             <a href="/#atlas=nights">打开群像总览</a>
@@ -328,7 +494,13 @@ export function WorldApp() {
           </span>
           团体观察室
         </button>
-        <nav>
+        <nav className={player ? 'withCircle' : ''}>
+          {player && (
+            <a className="navCircle" href="#world=circle" onClick={stop}>
+              <UsersRound size={16} />
+              多人围坐
+            </a>
+          )}
           {nav.map(([key, title, Icon]) => (
             <button
               key={key}
@@ -352,6 +524,11 @@ export function WorldApp() {
               </span>
             </button>
           ))}
+          {player && (
+            <button className={view === 'mine' ? 'on' : ''} onClick={() => go('mine')}>
+              我的
+            </button>
+          )}
         </nav>
         <div className="cwUtilities">
           <a href="/#atlas=nights" onClick={stop}>
@@ -366,7 +543,13 @@ export function WorldApp() {
           ) : (
             <button onClick={settings}>
               <i className={ready ? 'connected' : ''} />
-              {ready ? '已连接' : '连接 GPT'}
+              {online
+                ? ready
+                  ? selected?.provider || '选择模型'
+                  : '剧情模式'
+                : ready
+                  ? '已连接'
+                  : '连接 GPT'}
               <ChevronDown size={14} />
             </button>
           )}
@@ -386,7 +569,17 @@ export function WorldApp() {
           </button>
         </div>
       )}
-      {view === 'library' ? (
+      {view === 'mine' && player ? (
+        <Profile
+          player={player}
+          w={w}
+          saves={saves}
+          act={act}
+          replay={replay}
+          go={go}
+          busy={busy}
+        />
+      ) : view === 'library' ? (
         <Knowledge key={route} params={params} />
       ) : view === 'cases' ? (
         <Theatre
@@ -399,24 +592,42 @@ export function WorldApp() {
       ) : view === 'live' ? (
         <Live
           {...common}
-          key={w.id + seat}
-          seat={seat}
+          key={w.id + seat + role}
+          w={{ ...w, pilot, tuning: weights }}
+          role={role}
+          play={(v) => {
+            stop()
+            play(v)
+            write(activeDraft(w.id + (v ? '-' + v : '')))
+          }}
+          seat={pilot || seat}
           stop={stop}
           thinking={thinking}
           remaining={remaining}
           observe={() => go('observe')}
           auto={() => show(ready ? 'auto' : 'connect')}
+          listeningNow={listening !== 'off'}
+          interjecting={listening === 'held'}
+          interrupt={interrupt}
+          apiSession={apiSession}
+          finishedLimit={finishedLimit}
+          openApi={() => show(ready ? 'api' : 'connect')}
+          narrate={narrate}
+          listen={() => {
+            if (listening === 'held' && (recording.current || apiSession)) quiet('active')
+            else void next(false, true)
+          }}
           next={() => next()}
           inspect={inspect}
           replay={replay}
           ready={ready}
           settings={settings}
-          model={model}
-          account={account?.label}
+          model={selected?.label || model}
+          account={selected?.provider || account?.label}
           draft={drafts[seat]}
           write={(v) => {
             const updated = { ...drafts, [seat]: v }
-            updateDraft(w.id, updated)
+            updateDraft(w.id + (role ? '-' + role : ''), updated)
           }}
         />
       ) : view === 'people' ? (
@@ -434,7 +645,7 @@ export function WorldApp() {
           model={model}
           setModel={(v) => {
             setModel(v)
-            save('choice-' + account?.id, v)
+            save(preference, v)
           }}
           assign={assign}
           switchSeat={switchSeat}
@@ -454,11 +665,13 @@ export function WorldApp() {
             <div className="cwRow">
               <h2>
                 <AudioLines size={19} />
-                {dialog === 'auto'
-                  ? '让成员自由接话'
-                  : dialog === 'welcome'
-                    ? '已连接 ChatGPT'
-                    : '让成员回应你'}
+                {dialog === 'api'
+                  ? '持续静听 · 真实 API'
+                  : dialog === 'auto'
+                    ? '让成员自由接话'
+                    : dialog === 'welcome'
+                      ? '已连接 ChatGPT'
+                      : '让成员回应你'}
               </h2>
               <button
                 autoFocus
@@ -471,11 +684,57 @@ export function WorldApp() {
                 <X size={19} />
               </button>
             </div>
-            {dialog === 'auto' ? (
+            {dialog === 'api' ? (
+              <div className="cwApiSetup">
+                <p>
+                  成员会依据自己的记忆和关系，自主决定怎么接话。你输入时大家会等你，发言后自动续聊。
+                </p>
+                <label>
+                  对话模型
+                  <select value={model} onChange={(event) => setModel(event.target.value)}>
+                    {models.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.provider || 'ChatGPT'} · {m.label || m.id}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  本次请求上限
+                  <select
+                    value={requestLimit}
+                    onChange={(event) => setLimit(Number(event.target.value))}
+                  >
+                    <option value={0}>持续到手动暂停或额度用完</option>
+                    {[3, 5, 10, 20].map((limit) => (
+                      <option key={limit} value={limit}>
+                        {limit} 次
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <div className="cwApiCost">
+                  每次生成消耗{online ? '站点模型额度' : '账号模型额度'}，中途打断也可能计费。
+                  角色设定、相关记忆和近期对话会发送给 {selected?.provider || 'OpenAI'}。
+                  切换页面、到达上限或请求失败会暂停。
+                </div>
+                <button
+                  className="cwPrimary"
+                  disabled={!ready || busy || thinking}
+                  onClick={() => {
+                    show('')
+                    void next(false, true, { model, limit: requestLimit, calls: 0, started: 0 })
+                  }}
+                >
+                  开始 API 静听
+                </button>
+              </div>
+            ) : dialog === 'auto' ? (
               <>
                 <p>
-                  本轮使用 {account?.label} 的 {model}
-                  。每次接话单独消耗套餐额度。输入文字、切换视角、离开标签页或换座都会暂停。
+                  本轮使用 {selected?.provider || account?.label} 的 {selected?.label || model}。
+                  {online ? '每次接话使用站点额度。' : '每次接话单独消耗套餐额度。'}
+                  输入文字、切换视角、离开标签页或换座都会暂停。
                 </p>
                 <label>
                   最多接话 {cap} 次
@@ -506,6 +765,15 @@ export function WorldApp() {
                   }}
                 >
                   开始接话
+                </button>
+              </>
+            ) : online ? (
+              <>
+                <p>
+                  站点暂未启用模型。点击现场的「持续静听」，成员仍会自行交谈，也可以在十二夜中选择回应。
+                </p>
+                <button className="cwPrimary" onClick={() => go('story')}>
+                  进入故事模式
                 </button>
               </>
             ) : (

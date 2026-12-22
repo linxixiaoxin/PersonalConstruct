@@ -1,0 +1,865 @@
+.hm {
+  --scene: url('./rain.png');
+  --night: #0c2028;
+  --warm: #ffdb96;
+  --mark: #92602d;
+  --accent: #28584f;
+  --rule: #dcd5c6;
+  --bone: #fcf8ef;
+  --text: #253e3b;
+  --pad: clamp(24px, 6.5vw, 160px);
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--night);
+  color: #fff9eb;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+.hm.reel {
+  --scene: url('./reel.png');
+  --night: #21191f;
+  --accent: #7d3e39;
+  --text: #472e2b;
+}
+.hm:before,
+.hm:after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.hm:before {
+  background: var(--scene) 65% 50% / cover no-repeat;
+}
+.hm:after {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #05151edd, rgba(5, 18, 24, 0.54) 31%, transparent 62%),
+    linear-gradient(#05151e89, transparent 28%, transparent 66%, #05151ed6);
+}
+.hm.reel:after {
+  background:
+    linear-gradient(90deg, #1b1117d9, transparent 72%),
+    linear-gradient(#150f175c, transparent 35%, transparent 65%, #140e19e0);
+}
+.hm a,
+.hm button {
+  color: inherit;
+  text-decoration: none;
+}
+.hm a:hover,
+.hm button:not(:disabled):hover {
+  color: var(--warm);
+}
+.hm a:focus-visible,
+.hm button:focus-visible {
+  outline: 2px solid #e3984b;
+  outline-offset: 3px;
+}
+.hmBar,
+.hmBar > div,
+.hmRow,
+.hmLogo,
+.hmHero,
+.hmSwitcher,
+.hmDock,
+.hmLaunch,
+.hmKicker,
+.hmTime span,
+.hmWish,
+.hmQuote,
+.hmSave,
+.hmMini,
+.hmNumbers,
+.hmTabs,
+.hmBond,
+.hmAction small {
+  display: flex;
+  align-items: center;
+}
+.hmBar,
+.hmRow,
+.hmHero,
+.hmSave,
+.hmWish,
+.hmBond {
+  justify-content: space-between;
+}
+.hmBar {
+  padding: 0 var(--pad);
+  min-height: clamp(72px, 10dvh, 120px);
+  gap: 12px;
+}
+.hmLogo {
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  gap: 12px;
+  font-size: 19px;
+  font-family: var(--serif);
+}
+.hmLogo svg,
+.hmDock svg {
+  color: var(--warm);
+}
+.hmBar button,
+.hmMini button {
+  min-height: 38px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.hmBar em {
+  font-style: normal;
+  color: var(--warm);
+}
+.hmHero {
+  flex: 1;
+  gap: 26px;
+  padding: 6vh var(--pad) 9vh;
+}
+.hmTitle {
+  max-width: 550px;
+  filter: drop-shadow(0 3px 20px #0006);
+}
+.hmKicker {
+  gap: 12px;
+  color: var(--warm);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+.hmKicker i {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+.hm h1,
+.hm h2,
+.hm blockquote,
+.hmStoryName,
+.hm h3 {
+  font-family: var(--serif);
+  text-wrap: pretty;
+}
+.hm h1 {
+  font-size: clamp(52px, 6vw, 106px);
+  letter-spacing: 0.075em;
+  line-height: 1.3;
+  margin: 24px 0 20px;
+}
+.hmTitle p {
+  font-size: clamp(16px, 1.15vw, 22px);
+  line-height: 2;
+  max-width: 23em;
+  letter-spacing: 0.055em;
+  text-shadow: 0 2px 6px #06121c;
+}
+.hmLaunch {
+  gap: 24px;
+  margin-top: 44px;
+}
+.hm button.hmGold {
+  background: linear-gradient(125deg, #ffe3ae, #f4c47e);
+  color: #382718;
+  letter-spacing: 0.13em;
+  min-height: 55px;
+  gap: 28px;
+  padding: 0 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  box-shadow: 0 5px 28px #09120e3d;
+}
+.hm button.hmGold:hover {
+  color: #241804;
+  background: #ffe7b9;
+  transform: translateY(-2px);
+}
+.hmSwitcher {
+  align-self: flex-end;
+  gap: 6px;
+  background: #0c182895;
+  backdrop-filter: blur(12px);
+  padding: 3px;
+  border: 1px solid #fff2d952;
+  border-radius: 30px;
+}
+.hmSwitcher button {
+  min-height: 38px;
+  min-width: 38px;
+  font-size: 13px;
+}
+.hmDock {
+  background: #06151d88;
+  backdrop-filter: blur(14px);
+  padding: clamp(24px, 4vh, 64px) var(--pad);
+  gap: 18px;
+  border-top: 1px solid #ffe9be38;
+  justify-content: space-between;
+}
+.hmDock a,
+.hmDock button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  letter-spacing: 0.055em;
+  font-size: 16px;
+}
+.hmDock small {
+  display: block;
+  margin-top: 7px;
+  color: #deded6;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.hmDock svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.45;
+}
+.hmWarning {
+  background: #763825;
+  padding: 12px 24px;
+  text-align: center;
+}
+.hmPlaying:after,
+.hmPlaying.reel:after {
+  background: linear-gradient(90deg, #091820db, #07182166), linear-gradient(transparent, #061621b8);
+}
+.hmPlaying:before {
+  filter: saturate(0.82);
+  background-position: 80% 50%;
+}
+.hmPlaying .hmBar {
+  min-height: 70px;
+  border-bottom: 1px solid #fff2;
+}
+.hmBar > div {
+  gap: 24px;
+}
+.hmStoryName {
+  letter-spacing: 0.22em;
+  font-size: 18px;
+}
+.hm .tnSound,
+.hm .tnSound[aria-pressed='true'] {
+  padding: 0;
+  background: none;
+  font-size: 12px;
+  color: #ffe7ba;
+}
+.hmDesk {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.86fr) minmax(470px, 1.35fr);
+  max-width: 1210px;
+  width: 90%;
+  margin: auto;
+  gap: clamp(24px, 4.4vw, 78px);
+  padding: 4.6vh 0 7vh;
+  align-items: start;
+}
+.hmScene {
+  position: sticky;
+  top: 30px;
+  padding-top: 30px;
+  text-shadow: 0 2px 5px #001015;
+}
+.hmScene h1 {
+  font-size: clamp(34px, 3.45vw, 54px);
+  margin: 18px 0;
+}
+.hmNumbers {
+  gap: 3px;
+  margin: 20px 0 28px;
+  max-width: 420px;
+}
+.hmNumbers button {
+  height: 34px;
+  flex: 1;
+  border-bottom: 2px solid #fff5;
+  font: 16px Georgia;
+}
+.hmNumbers button[aria-current] {
+  background: #fff1;
+  color: var(--warm);
+  border-color: currentColor;
+}
+.hmNumbers button:disabled {
+  opacity: 0.56;
+}
+.hmSeats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px 6px;
+  margin: 30px 0;
+  max-width: 410px;
+}
+.hmSeats button {
+  font-size: 13px;
+  gap: 9px;
+  justify-content: start;
+  text-shadow: 0 1px 3px #02121d;
+}
+.hmSeats .face,
+.hmMonogram {
+  box-shadow: 0 0 0 1px #fff7e877;
+}
+.hmSeats .speaks {
+  color: var(--warm);
+}
+.hmSeats .speaks .face,
+.hmSeats .speaks .hmMonogram {
+  box-shadow: 0 0 0 3px #ffc472;
+}
+.hmMonogram {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #824d40;
+  color: #ffe1b7;
+  flex-shrink: 0;
+  font-family: var(--serif);
+}
+.hmWish {
+  border-top: 1px solid #fff4;
+  width: 100%;
+  gap: 8px;
+  padding: 18px 0;
+  color: #ffdfac;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.hmWish span {
+  margin-left: auto;
+  font-size: 13px;
+}
+.hmMini {
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hmMini button {
+  font-size: 13px;
+}
+.hmMini button:last-child {
+  margin-left: auto;
+}
+.hmPage,
+.hmSheet {
+  background: radial-gradient(ellipse at right top, #f7ebd6, transparent 60%), var(--bone);
+  border-radius: 14px;
+  color: var(--text);
+  box-shadow: 0 22px 65px #0003;
+}
+.hmPage {
+  padding: clamp(26px, 3vw, 48px);
+  min-width: 0;
+}
+.hmSheet {
+  width: min(590px, 93vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: none;
+  margin: auto;
+  overflow-y: auto;
+}
+.hmSheet > div {
+  padding: 28px 32px;
+}
+.hmSheet::backdrop {
+  background: #061720b0;
+  backdrop-filter: blur(7px);
+}
+body:has(.hmSheet[open]) {
+  overflow: hidden;
+}
+.hm :is(.hmSheet, .hmPage) :is(button:not(:disabled), a):hover {
+  color: var(--mark);
+}
+.hmRow {
+  gap: 10px;
+}
+.hmRow > button {
+  min-height: 32px;
+}
+.hm :is(.hmPage, .hmSheet) small {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #6b695c;
+}
+.hm :is(.hmPage, .hmSheet) p {
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 12px 0;
+}
+.hm h2 {
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+.hm h3 {
+  font-size: 18px;
+  margin: 20px 0 14px;
+  letter-spacing: 0.025em;
+}
+.hm h3 small {
+  font-family: 'Microsoft YaHei', sans-serif;
+}
+.hmPage .hmKicker,
+.hmTime span {
+  color: var(--mark);
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  gap: 8px;
+}
+.hmPage .hmKicker {
+  margin-bottom: 18px;
+  line-height: 1.75;
+}
+.hmTime {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 19px;
+}
+.hmQuote {
+  gap: 15px;
+  margin: 20px 0 26px;
+}
+.hm blockquote {
+  font-size: clamp(18px, 1.45vw, 24px);
+  line-height: 1.65;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.hm :is(.hmPage, .hmSheet) .hmEcho {
+  color: #756346;
+  font-size: 14px;
+  padding-left: 13px;
+  border-left: 2px solid #c89f64;
+  line-height: 1.75;
+}
+.hmNews,
+.hmAction {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #d9d5bd4d;
+}
+.hmAction {
+  margin: 12px 0;
+}
+.hm .hmAction p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.hmAction small {
+  gap: 6px;
+}
+.hmWhere {
+  border-top: 1px dashed #d5c9b3;
+  padding-top: 18px;
+}
+.hm select {
+  padding: 7px 12px;
+  font-size: 14px;
+  max-width: 100%;
+  border-radius: 6px;
+  color: var(--accent);
+  background: #fffdf7;
+  border: 1px solid #d4cebd;
+}
+.hmOption,
+.hmCard,
+.hmWishes button {
+  border: 1px solid #dcd3c1;
+  border-radius: 8px;
+  text-align: left;
+  background: #fffdf8a1;
+  line-height: 1.65;
+}
+.hmOption {
+  width: 100%;
+  justify-content: start;
+  padding: 14px 16px;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+.hmOption:last-of-type {
+  margin-bottom: 18px;
+}
+.hmOption em {
+  font: italic 17px Georgia;
+  color: var(--mark);
+}
+.hmOption svg {
+  transform: rotate(180deg);
+  margin-left: auto;
+}
+.hm :is(.hmOption, .hmCard, .hmWishes button):not(:disabled):hover,
+.hmWishes button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #e9ecdd;
+}
+.hmActs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.hmCard {
+  padding: 11px 13px;
+  display: block;
+}
+.hmCard small,
+.hmSave small,
+.hmFate small {
+  display: block;
+  margin-top: 2px;
+}
+.hm .hmPrimary,
+.hm :is(.hmPage, .hmSheet) button.hmPrimary:hover {
+  border-radius: 7px;
+  font-size: 15px;
+  min-height: 46px;
+  padding: 11px 19px;
+  background: var(--accent);
+  color: white;
+  letter-spacing: 0.035em;
+}
+.hm .hmPrimary:hover {
+  filter: brightness(1.18);
+}
+.hmWide {
+  width: 100%;
+  margin-top: 20px;
+}
+.hm button.hmLink {
+  color: var(--accent);
+  padding: 12px 6px;
+  font-size: 14px;
+}
+.hmPage details {
+  margin: 18px 0 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--rule);
+}
+.hmPage summary {
+  cursor: pointer;
+}
+.hmQuote.hmFate {
+  margin: 15px 0;
+  align-items: flex-start;
+}
+.hm .hmFate p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+.hmWishes {
+  display: grid;
+  gap: 6px;
+}
+.hmWishes button {
+  justify-content: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  padding: 11px 14px;
+}
+.hmWishes button b {
+  min-width: 4em;
+  color: var(--accent);
+}
+.hmWishes button[aria-pressed='true']:after {
+  content: '✓';
+  color: var(--accent);
+  margin-left: auto;
+}
+.hmSave {
+  width: 100%;
+  padding: 15px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.hmTabs {
+  gap: 8px;
+  margin: 18px 0;
+}
+.hmTabs button {
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+.hmTabs button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white !important;
+}
+.hmSheet .hmNumbers button {
+  border-color: var(--rule);
+}
+.hmSheet .hmNumbers button[aria-current] {
+  background: #ece1ce;
+  color: var(--mark);
+  border-color: currentColor;
+}
+.hmSheet input[type='range'] {
+  width: 100%;
+  margin: 10px 0;
+  accent-color: var(--accent);
+}
+.hmBond {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hmBond span {
+  color: var(--accent);
+  font-size: 13px;
+}
+.hmBond .cool {
+  color: #9c4635;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hmTitle,
+  .hmPage,
+  .hmSheet[open] {
+    animation: hmIn 0.36s ease-out;
+  }
+  @keyframes hmIn {
+    from {
+      opacity: 0.15;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@media (max-width: 1100px) {
+  .hm {
+    --pad: 4vw;
+  }
+  .hmDock {
+    gap: 12px;
+  }
+  .hmDock a,
+  .hmDock button {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .hmDock svg {
+    width: 20px;
+  }
+  .hmSeats button {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .hmMini {
+    gap: 9px;
+  }
+  .hmMini button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 870px) {
+  .hm {
+    --pad: 5vw;
+  }
+  .hmBar > div {
+    gap: 14px;
+  }
+  .hmDock {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px 8px;
+  }
+  .hmHero {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .hmSwitcher {
+    align-self: flex-start;
+  }
+  .hmDesk {
+    display: block;
+    max-width: 645px;
+    padding: 16px 0 42px;
+  }
+  .hmScene {
+    position: static;
+    padding-top: 0;
+  }
+  .hmPlaying .hmBar {
+    min-height: 58px;
+  }
+  .hmScene .hmKicker {
+    display: none;
+  }
+  .hmScene h1 {
+    font-size: 29px;
+    margin: 2px 0 10px;
+  }
+  .hmNumbers {
+    margin: 8px 0 14px;
+    max-width: none;
+  }
+  .hmNumbers button {
+    height: 29px;
+    font-size: 15px;
+  }
+  .hmSeats {
+    display: flex;
+    overflow: auto;
+    gap: 14px;
+    margin: 6px 0;
+    max-width: none;
+    padding: 4px;
+  }
+  .hmSeats button {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+  .hmSeats button .face,
+  .hmSeats .hmMonogram {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .hmWish {
+    padding: 7px 0;
+    font-size: 13px;
+    border: 0;
+  }
+  .hmMini {
+    margin-bottom: 9px;
+  }
+  .hmMini button {
+    min-height: 30px;
+  }
+}
+@media (max-width: 650px) {
+  .hmCover:before {
+    background-position: 77% 50%;
+  }
+  .hmCover:after,
+  .hmCover.reel:after {
+    background: linear-gradient(#06161cb8, transparent 24%, #02151a59 32%, #05161dda 58%, #09161ff2);
+  }
+  .hmCover .hmBar {
+    min-height: 64px;
+  }
+  .hmLogo {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .hmHero {
+    justify-content: end;
+    padding: 24vh var(--pad) 5vh;
+    gap: 22px;
+  }
+  .hmKicker {
+    font-size: 12px;
+  }
+  .hm h1 {
+    font-size: clamp(37px, 10.5vw, 54px);
+    margin: 12px 0;
+  }
+  .hmScene h1 {
+    font-size: 26px;
+    margin: 4px 0;
+  }
+  .hmTitle p {
+    font-size: 15px;
+    line-height: 1.82;
+  }
+  .hmLaunch {
+    margin-top: 22px;
+  }
+  .hm button.hmGold {
+    padding: 0 19px;
+    min-height: 47px;
+    gap: 12px;
+    font-size: 15px;
+  }
+  .hmSwitcher button {
+    min-height: 32px;
+  }
+  .hmDock {
+    grid-template-columns: 1fr 1fr;
+    padding: 21px var(--pad);
+    gap: 19px 10px;
+  }
+  .hmDock a,
+  .hmDock button {
+    font-size: 13px;
+    letter-spacing: 0;
+    justify-content: start;
+  }
+  .hmDock small {
+    font-size: 11px;
+    margin-top: 4px;
+    letter-spacing: 0;
+  }
+  .hmDock a:first-child {
+    grid-column: span 2;
+  }
+  .hmDock a:first-child small {
+    display: inline;
+    margin-left: 12px;
+  }
+  .hmDesk {
+    width: 94%;
+    padding-top: 8px;
+  }
+  .hmScene {
+    padding: 0 6px;
+  }
+  .hmStoryName {
+    display: none;
+  }
+  .hmPage,
+  .hmSheet > div {
+    padding: 20px 16px;
+  }
+  .hmBar button,
+  .hm .tnSound {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .hm h2 {
+    font-size: 22px;
+  }
+  .hmOption {
+    font-size: 14px;
+    gap: 9px;
+    padding: 12px;
+  }
+  .hmWishes button,
+  .hmOption small {
+    font-size: 13px;
+  }
+  .hmCard {
+    padding: 8px;
+  }
+  .hmWhere,
+  .hmWhere select {
+    font-size: 13px;
+  }
+  .hmQuote {
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .hmTime {
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+  }
+  .hmTabs {
+    gap: 3px;
+  }
+  .hmTabs button {
+    padding: 7px 9px;
+  }
+  .hmLaunch {
+    gap: 16px;
+  }
+  .hm button.hmLink {
+    font-size: 13px;
+  }
+}

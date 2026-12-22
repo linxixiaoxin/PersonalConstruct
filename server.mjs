@@ -1,4 +1,6 @@
+import {localGame} from './world/local-game.mjs'
 import http from 'node:http'
+import {dictate} from './world/dictate.mjs'
 import { createWorldRoute } from './world/routes.mjs'
 import {
   readFileSync,
@@ -251,6 +253,8 @@ const server = http.createServer(async (req, res) => {
   )
   try {
     const url = new URL(req.url, 'http://localhost')
+    if(url.pathname.startsWith('/play/')) return await localGame(req,res)
+    if(url.pathname==='/dictate')return await dictate(req,res,json)
     if (url.pathname.startsWith('/world/') || url.pathname === '/auth/callback')
       return await worldRoute(req, res)
     if (url.pathname.startsWith('/api/')) {

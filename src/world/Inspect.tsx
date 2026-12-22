@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { Network } from './Network'
 import {
   ArrowLeftRight,
   GitBranch,
@@ -8,7 +9,7 @@ import {
   ChevronRight,
   History,
 } from 'lucide-react'
-import { stateOf, factors, baseScores } from './engine'
+import { addressedTo, between, changesOf, diaryOf, stateOf, factors, baseScores } from './engine'
 import { nameOf, Pair, Portrait, Roster, Proof, Effect, signed, api } from './shared'
 import type { World, Beat, Scores, SaveInfo } from './engine'
 import type { Action, Seat } from './shared'
@@ -39,11 +40,12 @@ function Trace({
   const all = [{ at: 0, scores: values }]
   const memories: Beat[] = []
   w.log.forEach((e, i) => {
-    if (e.impact?.from === from && e.impact.to === to) {
+    const impact = between(e, from, to)
+    if (impact) {
       const before = all.at(-1)!.scores
-      all.push({ at: i + 1, scores: before.map((v, k) => v + e.impact!.delta[k]) as Scores })
+      all.push({ at: i + 1, scores: before.map((v, k) => v + impact.delta[k]) as Scores })
     }
-    if (e.kind !== 'rating' && (e.who === from || e.to === from)) memories.push(e)
+    if (e.kind !== 'rating' && (e.who === from || addressedTo(e).includes(from))) memories.push(e)
   })
   const colors = ['#22694d', '#b18334', '#b95a38', '#4d739f']
   const divisor = Math.max(1, w.log.length)
@@ -102,7 +104,7 @@ function Trace({
           .map((e) => (
             <button className="cwHistory" key={e.id} onClick={() => replay(w.log.indexOf(e) + 1)}>
               <small>
-                <Pair w={w} from={e.who} to={e.to} />
+                <Pair w={w} from={e.who} to={e.to} recipients={e.recipients}/>
               </small>
               <span>{e.body}</span>
             </button>
@@ -207,7 +209,8 @@ export function Inspect({
   const first = w.ties.find((x) => x.from === a && x.to === b)
 
   const said = w.log.filter((e) => e.who === a && e.kind !== 'rating')
-  const relevant = w.log.filter((e) => e.impact?.from === a && e.impact.to === b).reverse()
+  const diary = person.player ? [] : diaryOf(w, a, b)
+  const relevant = w.log.filter((e) => between(e, a, b)).reverse()
   function select(x: string, y: string) {
     from(x)
     to(x !== y ? y : a)
@@ -224,6 +227,7 @@ export function Inspect({
           回到现场
         </button>
       </div>
+      <Network w={w} replay={replay} key={w.id + ':' + w.log.length}/>
       <div className="cwTwo">
         <section className="cwPane">
           <div className="cwRow">
@@ -318,6 +322,19 @@ export function Inspect({
               <p>顾虑　{person.guard}</p>
               <Proof ids={person.source} />
               <Feel event={said.at(-1)} />
+              <details className="cwDiary" key={a}>
+                <summary>{person.name}的记忆 · {diary.length} 条</summary>
+                <p>优先想起和{nameOf(w,b)}有关的事、初次交谈与重要转折。点一句回到当时。</p>
+                {diary.map((d) => (
+                  <button key={d.id} className="cwHistory" onClick={() => replay(d.at)}>
+                    <small>第 {d.meeting} 次聚会 · 第 {d.at} 条 {d.first && ' · 初次交谈'}</small>
+                    <span>{nameOf(w, d.from)}　{d.words}</span>
+                    {d.feeling && <small>当时的我　{d.feeling}</small>}
+                    {d.wish && d.wish !== d.feeling && <small>还想做的事　{d.wish}</small>}
+                  </button>
+                ))}
+                {!diary.length && <p>还没有留下记忆。</p>}
+              </details>
             </>
           )}
           <h3>
@@ -335,9 +352,9 @@ export function Inspect({
                 {e.sample ? '示例' : e.kind === 'rating' ? '玩家记录' : '模拟变化'}
               </small>
               <span>
-                {e.impact!.why} <ChevronRight size={13} />
+                {between(e,a,b)!.why} <ChevronRight size={13} />
               </span>
-              <Effect change={e.impact!} />
+              <Effect change={between(e,a,b)!} />
             </button>
           ))}
           {first ? (
@@ -367,8 +384,7 @@ export function Replay({
     [title, edit] = useState(''),
     [show, fork] = useState(false)
   const s = stateOf(w, at),
-    event = w.log[at - 1],
-    c = event?.impact
+    event = w.log[at - 1]
   const [playing, play] = useState(false)
   useEffect(() => {
     if (!playing) return
@@ -451,7 +467,7 @@ export function Replay({
           {event ? (
             <>
               <h2>
-                <Pair w={w} from={event.who} to={event.to} />　
+                <Pair w={w} from={event.who} to={event.to} recipients={event.recipients}/>　
                 <small>
                   {event.sample
                     ? '示例'
@@ -474,8 +490,8 @@ export function Replay({
                 </button>
               )}
               <Feel event={event} />
-              {c && (
-                <>
+              {changesOf(event).map((c) => (
+                <div key={c.from+c.to}>
                   <h3>
                     <Pair w={w} from={c.from} to={c.to} />
                   </h3>
@@ -484,8 +500,8 @@ export function Replay({
                     scores={s.get(c.from, c.to).scores}
                     base={stateOf(w, at - 1).get(c.from, c.to).scores}
                   />
-                </>
-              )}
+                </div>
+              ))}
             </>
           ) : (
             <h2>开场前 · 还没有人说话</h2>
@@ -565,7 +581,7 @@ export function Replay({
                 <small>{String(i + 1).padStart(2, '0')}</small>
                 <div>
                   <b>{e.kind === 'meet' ? '下一次聚会' : nameOf(w, e.who)}</b>　{e.body}
-                  {e.impact && <Effect change={e.impact} />}
+                  {changesOf(e).map((c) => <Effect key={c.from+c.to} change={c} />)}
                 </div>
               </button>
             ))}

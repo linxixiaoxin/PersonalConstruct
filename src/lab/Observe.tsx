@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, ChevronRight, NotebookPen } from 'lucide-react'
 import { read, save } from '../model'
 import type { World, Beat } from '../world/engine'
 import type { Seat } from '../world/shared'
-import { nameOf, Portrait, Roster } from '../world/shared'
+import { nameOf, audienceName, Portrait, Roster } from '../world/shared'
+import { addressedTo } from '../world/engine'
 import { catalog, libraryLink } from './catalog'
 import type { Topic } from './catalog'
 
@@ -32,12 +33,16 @@ function collect(w: World, rows: RecordRow[]) {
   const speech = rows.filter((r) => r.e.kind === 'speech')
   const stats = w.people.map((p) => {
     const sent = speech.filter(({ e }) => e.who === p.id)
-    const received = speech.filter(({ e }) => e.to === p.id)
+    const received = speech.filter(({ e }) => addressedTo(e).includes(p.id))
     return { p, sent, received, partners: new Set(received.map((x) => x.e.who)).size }
   })
   const addressed = speech.filter(({ e }) => e.to !== '*')
-  const directed = new Set(addressed.map(({ e }) => e.who + '>' + e.to))
-  const returns = addressed.filter(({ e }) => directed.has(e.to + '>' + e.who))
+  const directed = new Set(
+    addressed.flatMap(({ e }) => addressedTo(e).map((id) => e.who + '>' + id)),
+  )
+  const returns = addressed.filter(({ e }) =>
+    addressedTo(e).some((id) => directed.has(id + '>' + e.who)),
+  )
   const lead = stats.slice().sort((a, b) => b.sent.length - a.sent.length)[0]
   const center = stats.slice().sort((a, b) => b.partners - a.partners)[0]
   const silent = stats.filter((x) => !x.sent.length)
@@ -105,7 +110,7 @@ function RecordLink({ r, w, replay }: { r: RecordRow; w: World; replay: (n: numb
       </small>
       <div>
         <b>
-          {nameOf(w, r.e.who)} → {nameOf(w, r.e.to)}
+          {nameOf(w, r.e.who)} → {audienceName(w, r.e.to, r.e.recipients)}
         </b>
         <span>{r.e.body}</span>
       </div>
@@ -226,7 +231,7 @@ export function Observe({
                   <p>这一段还没有直接往来。</p>
                 ) : (
                   s.speech
-                    .filter((r) => r.e.who === person || r.e.to === person)
+                    .filter((r) => r.e.who === person || addressedTo(r.e).includes(person))
                     .map((r) => <RecordLink key={r.e.id} {...{ r, w, replay }} />)
                 )}
               </div>
@@ -344,7 +349,10 @@ export function Observe({
               const cut = tail.findIndex((x) => x.kind === 'meet')
               const viewed = tail.slice(0, cut < 0 ? 3 : Math.min(cut, 3))
               const hit = viewed.find(
-                (x) => x.kind === 'speech' && x.who === f.who && (f.to === 'any' || x.to === f.to),
+                (x) =>
+                  x.kind === 'speech' &&
+                  x.who === f.who &&
+                  (f.to === 'any' || (f.to === '*' ? x.to === '*' : addressedTo(x).includes(f.to))),
               )
               const status = hit
                 ? '出现了'

@@ -1,0 +1,333 @@
+.g17Social {
+  position: absolute;
+  top: calc(var(--edge) + 61px);
+  right: var(--edge);
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+}
+.g17 .g17Social button,
+.g17Social small {
+  display: flex;
+  align-items: center;
+  min-height: 31px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 12px;
+  background: #143537ef;
+  color: #fff7dc;
+  padding: 7px 12px;
+  gap: 8px;
+  box-shadow: 0 3px 13px #35230d1f;
+}
+.g17 .g17Social button + button {
+  color: #ffe3a4;
+  background: #173437d9;
+}
+.g17Social kbd {
+  color: #173437;
+  background: #ffeac5;
+}
+.g17 button.g17Name {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  border-bottom: 3px solid;
+  min-height: 26px;
+  min-width: 55px;
+  padding: 4px 8px;
+  gap: 5px;
+  background: #fff9e8;
+  color: #183939;
+  font-size: 13px;
+  border-radius: 9px;
+  white-space: nowrap;
+  box-shadow: 0 1px 8px #28160442;
+}
+.g17 button.g17Name svg {
+  width: 14px;
+  height: 14px;
+}
+.g17 button.g17Name:hover {
+  background: #ffd785;
+}
+.g17 button.g17Name:active {
+  transform: translate(-50%, -100%) scale(0.98);
+}
+.g17Overlay .g17Board {
+  width: min(530px, 100%);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+.g17Board header small {
+  margin-left: auto;
+  color: #507477;
+}
+.g17Board p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.g17Board nav {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  background: #e9e8d9;
+  border-radius: 14px;
+  margin: 12px 0;
+}
+.g17Board nav button {
+  flex: 1;
+  background: transparent;
+  font-size: 14px;
+  min-height: 37px;
+  padding: 6px 2px;
+  white-space: nowrap;
+}
+.g17Board nav button[aria-pressed='true'] {
+  background: #15645b;
+  color: #fff6d8;
+}
+.g17Board h4 {
+  font-size: 14px;
+  margin: 19px 0 9px;
+  color: #1f605e;
+}
+.g17Board .g17Objective {
+  background: #214948;
+  color: #fff6e3;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.g17 .g17Objective b,
+.g17 .g17BoardHelp {
+  display: flex;
+  align-items: center;
+}
+.g17Objective b {
+  gap: 8px;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+.g17Objective b span {
+  margin-left: auto;
+  color: #ffda8c;
+  font-size: 13px;
+}
+.g17Objective small {
+  color: #f6ecd7;
+  line-height: 1.8;
+}
+.g17Board select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 14px;
+  background: #fffffa;
+  border: 1px solid #dbd6c5;
+  color: #173839;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.g17Board button.g17Person,
+.g17Board button.g17Relation,
+.g17Identity {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+  padding: 10px 11px;
+  gap: 11px;
+  border: 1px solid #ddd7c6;
+  background: #fffef6;
+}
+.g17Board button.g17Relation {
+  padding: 8px;
+  margin: 5px 0;
+}
+.g17Board button.g17Person:hover,
+.g17Board button.g17Relation:hover {
+  background: #f7eedb;
+}
+.g17Identity {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+}
+.g17Identity b {
+  font-size: 18px;
+}
+.g17Identity small,
+.g17Person small,
+.g17Relation small,
+.g17Biography > small,
+.g17BoardHelp,
+.g17Catchup small,
+.g17Bulletin small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #526867;
+  line-height: 1.65;
+  margin-top: 3px;
+}
+.g17Person > span:nth-of-type(2),
+.g17Relation > svg {
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+  color: #12695d;
+}
+.g17Person > svg,
+.g17Relation > svg {
+  flex-shrink: 0;
+}
+.g17Person em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  margin-left: 5px;
+  color: #48635f;
+}
+.g17Board .g17Badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  line-height: 1;
+  width: 39px;
+  height: 39px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 18px;
+  color: white;
+  text-shadow: 0 1px 4px #1b211d8a;
+}
+.g17Speech {
+  background: #f2e6ce;
+  border-radius: 13px;
+  padding: 15px 14px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.g17TalkActions,
+.g17Wishes,
+.g17Results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.g17Board .g17TalkActions button {
+  flex: 1;
+  white-space: nowrap;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+.g17Wishes span,
+.g17Results span {
+  background: #eae8dd;
+  color: #626b64;
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 6px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.g17Wishes .done,
+.g17Results .done {
+  background: #d9efde;
+  color: #0b6256;
+}
+.g17Results .failed {
+  background: #f9e1cb;
+  color: #964625;
+}
+.g17Wishes .pursuing {
+  background: #ffdf9f;
+  color: #704611;
+  font-weight: bold;
+}
+.g17Catchup {
+  margin: 12px 0 14px;
+  font-size: 14px;
+}
+.g17Catchup label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.g17 .g17Catchup input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  vertical-align: middle;
+  accent-color: #11695b;
+}
+.g17Bulletin,
+.g17Fact {
+  border-top: 1px solid #e5dac4;
+  padding: 8px 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.g17Board header {
+  position: sticky;
+  top: -18px;
+  padding: 5px 0;
+  background: #fff9eb;
+  z-index: 1;
+}
+.g17Overlay .g17Board button {
+  touch-action: pan-y;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  .g17Social {
+    top: calc(var(--edge) + 48px);
+  }
+  .g17 .g17Social button,
+  .g17Social small {
+    font-size: 11px;
+    padding: 5px 7px;
+    gap: 4px;
+    min-height: 28px;
+  }
+  .g17 .g17Social button svg {
+    width: 13px;
+    height: 13px;
+  }
+  .g17 button.g17Name {
+    font-size: 12px;
+    gap: 3px;
+    padding: 4px 5px;
+  }
+  .g17Board header {
+    top: -12px;
+  }
+  .g17Board header small {
+    font-size: 10px;
+  }
+  .g17Board button.g17Person,
+  .g17Board button.g17Relation {
+    padding: 8px;
+    gap: 8px;
+  }
+  .g17Person b {
+    font-size: 14px;
+  }
+  .g17Board .g17TalkActions button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .g17Board .g17Objective {
+    padding: 11px;
+  }
+}
+@media (max-height: 520px) and (pointer: coarse) {
+  .g17Social button + button {
+    display: none;
+  }
+}

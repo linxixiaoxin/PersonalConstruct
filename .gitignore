@@ -22,3 +22,5 @@ Thumbs.db
 .credentials/
 .codex/
 
+.netlify/
+.game-functions/

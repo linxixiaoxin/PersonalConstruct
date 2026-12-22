@@ -1,0 +1,373 @@
+.vShade {
+  position: fixed;
+  inset: 0;
+  background: #102923ab;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  padding: 14px;
+}
+.vPulse {
+  width: min(1080px, 100%);
+  max-height: 94dvh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border-radius: 24px;
+  background: #fbf8ed;
+  color: #21443e;
+  box-shadow: 0 26px 100px #061b1955;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.vSky {
+  background: radial-gradient(ellipse at 50% 40%, #24544c, #102f2c 80%);
+  color: #fbf3d8;
+  padding: 20px 24px;
+  min-width: 0;
+}
+.vRow,
+.vTransport,
+.vLegend,
+.vTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.vRow strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: serif;
+  font-size: 20px;
+}
+.vSky .vRow span {
+  font: 12px monospace;
+  color: #ead4a9;
+}
+.vOrbit {
+  position: relative;
+  width: min(100%, 57dvh);
+  aspect-ratio: 1;
+  margin: 10px auto 16px;
+  isolation: isolate;
+  container-type: inline-size;
+  color: #f7f4dc;
+}
+.vOrbit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.vOrbit button,
+.vCore {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.7s;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: inherit;
+}
+.vOrbit button {
+  font-size: clamp(11px, 3cqw, 14px);
+  background: none;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+.vOrbit button:is(:hover, [aria-pressed='true']) {
+  color: #f5cf8e;
+}
+.vOrbit button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.vOrbit :is(.face, .cwPlayer) {
+  width: clamp(26px, 9cqw, 46px) !important;
+  height: clamp(26px, 9cqw, 46px) !important;
+  border-radius: 50%;
+  border: 1px solid #b8ded2;
+  box-shadow: 0 4px 10px #022a2544;
+  margin-bottom: 3px;
+}
+.vOrbit button[aria-pressed='true'] .face {
+  outline: 2px solid #e9ba70;
+  outline-offset: 2px;
+}
+.vOrbit button[data-active='true'] .face {
+  animation: emit 2s infinite;
+}
+.vOrbit small {
+  color: #b4d8cb;
+  font-size: clamp(9px, 2.4cqw, 12px);
+}
+.vCore {
+  left: 50%;
+  top: 49%;
+  background: #183c36e8;
+  border: 1px solid #ebc88a88;
+  border-radius: 100%;
+  width: 30%;
+  aspect-ratio: 1;
+  font-size: 3.4cqw;
+  gap: 0.8cqw;
+}
+.vCore span {
+  font-size: 2.6cqw;
+  color: #f6d198;
+}
+.vTransport {
+  margin: 12px 0;
+}
+.vTransport input {
+  flex: 1;
+  accent-color: #e8b572;
+  min-width: 50px;
+}
+.vTransport svg {
+  width: 16px;
+}
+.vSky button:hover {
+  color: #ffe3a4;
+}
+.vLegend {
+  font-size: 11px;
+  color: #9ee5cf;
+  justify-content: center;
+}
+.vLegend span:nth-child(2) {
+  color: #f3ad99;
+}
+.vLegend span:nth-child(3) {
+  color: #ffdb89;
+}
+.vPulse select {
+  padding: 5px 7px;
+  background: #fcf9ef;
+  border-radius: 10px;
+  border: 1px solid #deceae;
+  color: #254f48;
+  font-size: 13px;
+}
+.vQuote {
+  background: #ffffff0e;
+  border-radius: 14px;
+  padding: 12px 15px;
+  animation: vFade 0.45s;
+  min-height: 65px;
+  overflow-wrap: anywhere;
+}
+.vQuote b {
+  color: #f7d99f;
+}
+.vPaper {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 94dvh;
+}
+.vTabs {
+  padding: 16px 18px;
+  border-bottom: 1px solid #dedeca;
+  flex-wrap: wrap;
+}
+.vTabs button {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.vTabs button[aria-pressed='true'] {
+  color: #fff;
+  background: #255e52;
+}
+.vScroll {
+  padding: 16px 24px 28px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.vScroll h2,
+.vScroll h3 {
+  font-family: serif;
+  margin: 12px 0;
+  font-weight: 600;
+}
+.vScroll h3 {
+  font-size: 17px;
+  color: #795936;
+  margin-top: 19px;
+}
+.vScroll p {
+  margin: 8px 0;
+}
+.vScroll small,
+.vEntry small {
+  color: #60786d;
+  display: block;
+}
+.vScroll .vRow {
+  margin: 7px 0;
+}
+.vEntry {
+  display: block;
+  text-align: left;
+  border-bottom: 1px solid #e2e1d1;
+  padding: 11px 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.vEntry button,
+.vRipple {
+  display: block;
+  text-align: left;
+}
+.vRipple {
+  padding: 6px 8px;
+  border-left: 2px dotted #c7a46c;
+  margin-top: 6px;
+}
+.vPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.vPair > div {
+  border-radius: 13px;
+  padding: 9px 13px;
+  background: #edf0e4;
+  color: #2b715f;
+}
+.vPair > div + div {
+  color: #aa5c3f;
+  background: #f7eadb;
+}
+.vTrend {
+  width: 100%;
+  height: 54px;
+  display: block;
+}
+.vBars {
+  margin: 14px 0;
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vBars > div {
+  display: grid;
+  grid-template-columns: 70px 1fr 22px;
+  gap: 12px;
+  align-items: center;
+}
+.vBars i {
+  background: #e6e3d6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.vBars em {
+  display: block;
+  height: 6px;
+  background: #4e9281;
+  transition: width 0.65s;
+  border-radius: 8px;
+}
+.vBars > div:nth-child(3n) em {
+  background: #c38453;
+}
+.vMoodBubble {
+  position: absolute;
+  bottom: -3px;
+  left: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e9a858;
+  border: 2px solid #fff;
+  animation: emit 2.4s infinite;
+}
+.cwSeat[data-away='true'] {
+  opacity: 0.43;
+  filter: grayscale(0.8);
+}
+.glQuiet .vMoodBubble {
+  display: none;
+}
+.glBar .vLaunch {
+  background: #184f47;
+  color: #fff;
+  border-color: transparent;
+  gap: 5px;
+}
+.glBar .vLaunch:hover {
+  color: #ffe3aa;
+}
+@keyframes emit {
+  0% {
+    box-shadow: 0 0 0 0 #f4c570bb;
+  }
+  100% {
+    box-shadow: 0 0 0 14px #f4c57000;
+  }
+}
+@keyframes vFade {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 760px) {
+  .vShade {
+    padding: 6px;
+  }
+  .vPulse {
+    display: block;
+    max-height: 96dvh;
+    border-radius: 16px;
+  }
+  .vSky {
+    padding: 14px 12px;
+  }
+  .vPaper {
+    max-height: none;
+  }
+  .vScroll {
+    padding: 10px 15px;
+    overflow: visible;
+  }
+  .vTabs {
+    padding: 9px;
+    gap: 2px;
+    position: sticky;
+    top: 0;
+    background: #faf8ef;
+    z-index: 2;
+  }
+  .vTabs button {
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  .vLegend {
+    gap: 5px;
+  }
+  .vOrbit {
+    width: min(100%, 420px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vPulse *,
+  .vMoodBubble {
+    animation: none !important;
+    transition: none !important;
+  }
+  .vOrbit svg g circle {
+    display: none;
+  }
+}

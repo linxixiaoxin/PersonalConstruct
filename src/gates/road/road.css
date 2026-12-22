@@ -1,0 +1,1267 @@
+.rdApp {
+  --ink: #173a3d;
+  --teal: #12675f;
+  --glass: #fffcf0f2;
+  --hud: #173536ed;
+  --orange: #ffbd60;
+  --edge: clamp(18px, 2.35vw, 44px);
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e6e4d0;
+  color: var(--ink);
+  font:
+    14px/1.45 'Microsoft YaHei',
+    'PingFang SC',
+    system-ui,
+    sans-serif;
+  user-select: none;
+  touch-action: none;
+  font-variant-numeric: tabular-nums;
+}
+.rdApp button,
+.rdApp a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    background 0.13s,
+    color 0.13s,
+    transform 0.13s;
+}
+.rdApp button:not(:disabled):hover,
+.rdApp a:hover {
+  color: #ad4b14;
+}
+.rdApp button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.rdApp button:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+.rdApp svg {
+  flex-shrink: 0;
+}
+.rdApp p,
+.rdApp h3 {
+  margin: 0;
+}
+.rdApp .rdBrand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rdPanel header {
+  height: auto;
+  flex-shrink: 0;
+}
+.rdStage,
+.rdStage canvas,
+.rdWait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.rdStage {
+  z-index: -2;
+}
+.rdApp.onFoot .rdStage {
+  cursor: crosshair;
+}
+.rdWait {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: linear-gradient(#98d9e7, #fff1d3);
+  letter-spacing: 0.15em;
+}
+.rdWait b {
+  font-size: 36px;
+}
+.rdTop {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 14px;
+  z-index: 3;
+}
+.rdTop > *,
+.rdMission,
+.rdMeter,
+.rdRadar,
+.rdActions,
+.rdCall,
+.rdTactic,
+.rdToast {
+  box-shadow:
+    0 4px 17px #2a291525,
+    0 1px 3px #2a29222e;
+  pointer-events: auto;
+}
+.rdTop .rdBrand {
+  gap: 14px;
+  justify-content: flex-start;
+  background: var(--glass);
+  padding: 10px 25px 10px 12px;
+  border-radius: 14px;
+  text-align: left;
+  min-width: 234px;
+}
+.rdBrand span:last-child {
+  display: grid;
+  gap: 1px;
+}
+.rdBrand small {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+}
+.rdBrand span:last-child b {
+  font-size: 21px;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+}
+.rdBrand .rdBadge {
+  background: var(--teal);
+  color: #fff3c7;
+  clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
+  padding: 4px 4px 9px;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  border-radius: 5px;
+}
+.rdBadge svg {
+  width: 34px;
+  height: 23px;
+  stroke-width: 2.2;
+}
+.rdBadge b {
+  font:
+    bold 12px/1 ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+}
+.rdTools,
+.rdStatus {
+  display: flex;
+  gap: 4px;
+  background: var(--glass);
+  padding: 5px;
+  border-radius: 14px;
+}
+.rdStatus {
+  margin-left: auto;
+  background: var(--hud);
+  color: white;
+}
+.rdTop .rdTools button,
+.rdTop .rdStatus button {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+.rdTop .rdTools button:hover {
+  background: #ddede3;
+  color: var(--teal);
+}
+.rdTop .rdStatus button:hover {
+  background: #37645f;
+  color: white;
+}
+.rdStatus button + button {
+  width: 60px !important;
+  font: bold 16px Arial;
+  border-left: 1px solid #fff4;
+  border-radius: 2px !important;
+}
+.rdTools svg {
+  height: 20px;
+  width: 20px;
+}
+.rdStatus svg {
+  width: 17px;
+  height: 17px;
+}
+.rdMission {
+  position: absolute;
+  top: calc(var(--edge) + 85px);
+  left: var(--edge);
+  background: var(--hud);
+  color: #fffdf2;
+  width: 234px;
+  padding: 12px 15px 13px;
+  border-radius: 12px;
+  pointer-events: none;
+}
+.rdMission div {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #ffce80;
+}
+.rdMission svg {
+  width: 20px;
+}
+.rdMission strong {
+  font-size: 14px;
+}
+.rdMission b {
+  font:
+    bold 21px/1 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0.04em;
+  margin-left: auto;
+}
+.rdMission p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.rdMission.wind {
+  background: #803619ed;
+}
+.rdCompass,
+.rdCall,
+.rdToast,
+.rdQuick,
+.rdSlow {
+  position: absolute;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  justify-content: center;
+}
+.rdCompass {
+  top: calc(var(--edge) + 5px);
+  color: #123637;
+  background: #ffffeddf;
+  padding: 8px 17px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  border-radius: 30px;
+  font-weight: bold;
+}
+.rdCompass svg {
+  color: #cc6528;
+  fill: #e67b3e;
+  transform: rotate(-45deg);
+}
+.rdMeter {
+  position: absolute;
+  bottom: var(--edge);
+  left: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: ivory;
+  padding: 8px 18px 8px 8px;
+  background: var(--hud);
+  border: 1px solid #fffff544;
+  border-radius: 22px;
+  pointer-events: none;
+}
+.rdDial {
+  position: relative;
+  text-align: center;
+  display: grid;
+  align-content: center;
+  width: 98px;
+  height: 98px;
+}
+.rdDial svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.rdDial b {
+  font:
+    italic 800 38px/1 Arial,
+    sans-serif;
+  margin-top: 9px;
+}
+.rdDial small {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+.rdMeterSide {
+  display: grid;
+  gap: 7px;
+  width: 110px;
+}
+.rdMeterSide b,
+.rdMeterSide div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.rdMeterSide b {
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.rdMeterSide b svg {
+  width: 18px;
+  height: 18px;
+  color: #ffce80;
+}
+.rdMeterSide div {
+  font:
+    bold 12px ui-monospace,
+    monospace;
+}
+.rdMeterSide i {
+  height: 6px;
+  border-radius: 5px;
+  background: #f0fff02f;
+  width: 55px;
+  overflow: hidden;
+}
+.rdMeterSide em {
+  display: block;
+  background: #83d9b1;
+  height: 100%;
+}
+.rdMeterSide div:first-of-type em {
+  background: var(--orange);
+}
+.rdApp .rdRadar {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--edge) + 12px);
+  width: 153px;
+  height: 153px;
+  padding: 5px;
+  background: var(--hud);
+  border: 1px solid #ffffff9e;
+  border-radius: 50%;
+}
+.rdRadar > svg {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+}
+.rdRadar span {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--hud);
+  color: white;
+  border-radius: 25px;
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 6px 13px;
+}
+.rdStart,
+.rdActions {
+  position: absolute;
+  bottom: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+}
+.rdLongDrive {
+  display: block;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #13635d;
+  color: #fff8df;
+  font-weight: 700;
+  text-decoration: none;
+  margin: 4px 0 12px;
+}
+.rdStart {
+  flex-direction: column;
+  gap: 12px;
+  bottom: calc(var(--edge) + 5px);
+}
+.rdApp .rdStart button,
+.rdApp .rdAccent {
+  border-radius: 12px;
+  font-weight: 800;
+  background: var(--orange);
+  color: #213536;
+  box-shadow:
+    0 3px 0 #ae602e,
+    0 6px 14px #30160a33;
+}
+.rdApp .rdStart button {
+  font-size: 19px;
+  padding: 15px 30px;
+  gap: 16px;
+  letter-spacing: 0.08em;
+  min-width: 245px;
+}
+.rdApp .rdStart button:hover,
+.rdApp .rdAccent:hover {
+  color: #173a3d;
+  background: #ffd689;
+}
+.rdStart small,
+.rdQuick,
+.rdSlow,
+.rdCall,
+.rdToast {
+  color: white;
+  background: var(--hud);
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 13px;
+  letter-spacing: 0.025em;
+}
+.rdApp kbd {
+  font: 600 11px/1.15 system-ui;
+  display: inline-block;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: #ffffff2e;
+  color: inherit;
+  border: 1px solid #ffffff45;
+  letter-spacing: 0;
+}
+.rdStart kbd,
+.rdRide kbd,
+.rdGo kbd {
+  border-color: #15313240;
+  background: #ffffff50;
+}
+.rdQuick {
+  bottom: calc(var(--edge) + 128px);
+  left: var(--edge);
+  transform: none;
+  font-size: 12px;
+  background: #183232cf;
+}
+.rdActions {
+  background: var(--hud);
+  gap: 5px;
+  color: #fff;
+  border-radius: 16px;
+  padding: 6px;
+  max-width: calc(100vw - 540px);
+  align-items: stretch;
+}
+.rdActions button {
+  padding: 10px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 48px;
+  line-height: 1.2;
+}
+.rdActions button:hover:not(:disabled),
+.rdTactic button:hover:not(:disabled) {
+  background: #35625c;
+  color: white;
+}
+.rdActions button.rdGo,
+.rdActions button.rdRide {
+  background: var(--orange);
+  color: var(--ink);
+}
+.rdActions svg {
+  height: 19px;
+  width: 19px;
+}
+.rdActions button.rdBrake,
+.rdStick {
+  display: none;
+}
+.rdCall {
+  bottom: calc(var(--edge) + 86px);
+  background: var(--glass);
+  color: var(--ink);
+  font-weight: 650;
+  width: max-content;
+  max-width: min(48vw, 620px);
+  padding: 9px 16px;
+}
+.rdToast {
+  bottom: 24%;
+  width: max-content;
+  max-width: 80vw;
+  background: #143436f7;
+  z-index: 10;
+  padding: 13px 23px;
+}
+.rdSlow {
+  top: 18%;
+  color: #ffda93;
+}
+.rdApp .rdMark {
+  position: absolute;
+  background: #1f4142eb;
+  color: white;
+  padding: 4px 9px;
+  border-radius: 5px;
+  transform: translate(-50%, -170%);
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 0;
+}
+.rdApp .rdMark:after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  border-top: 5px solid currentColor;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+.rdApp .rdMark:hover:not(:disabled) {
+  background: #fffacb;
+  color: #263a37;
+}
+.rdMark.friend {
+  background: #076757;
+}
+.rdMark.danger {
+  background: #aa3829;
+}
+.rdMark.waypoint {
+  background: #ffc55d;
+  color: var(--ink);
+  pointer-events: none;
+}
+.rdTactic {
+  position: absolute;
+  right: var(--edge);
+  z-index: 2;
+  top: calc(var(--edge) + 68px);
+  padding: 14px 17px 11px;
+  max-width: 300px;
+  background: var(--hud);
+  color: white;
+  border-radius: 14px;
+}
+.rdTactic > div:first-child {
+  display: flex;
+  gap: 8px;
+  color: #ffda80;
+  align-items: center;
+  font-weight: 800;
+}
+.rdTactic p {
+  font-size: 12px;
+  margin: 7px 0;
+}
+.rdQueue {
+  max-height: 27vh;
+  overflow: auto;
+}
+.rdQueue > div {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px solid #878f8340;
+}
+.rdQueue span {
+  margin-right: auto;
+}
+.rdQueue button {
+  width: 29px;
+  height: 30px;
+}
+.rdQueue button svg {
+  width: 17px;
+}
+.rdOverlay {
+  position: absolute;
+  inset: 0;
+  background: #133a444d;
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+.rdPanel {
+  display: flex;
+  flex-direction: column;
+  width: min(660px, 96vw);
+  height: min(790px, 91dvh);
+  background: #fffdf5;
+  border-radius: 21px;
+  box-shadow: 0 20px 60px #18322e4a;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.rdPanel header,
+.rdPanel nav,
+.rdLine,
+.rdDays,
+.rdGoal,
+.rdPanel header span,
+.rdPanel h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rdPanel header {
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--ink);
+  color: #fff4d6;
+  font-weight: bold;
+  font-size: 18px;
+}
+.rdPanel header button:hover {
+  color: orange;
+}
+.rdPanel nav {
+  border-bottom: 1px solid #d3dcce;
+  flex-shrink: 0;
+  gap: 3px;
+  padding: 0 10px;
+  justify-content: space-around;
+}
+.rdPanel nav button {
+  padding: 13px 5px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 14px;
+  border-bottom: 3px solid transparent;
+}
+.rdPanel nav button[aria-pressed='true'] {
+  border-color: #e98737;
+  color: #ae4f16;
+}
+.rdScroll {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 28px;
+  touch-action: pan-y;
+}
+.rdGoal,
+.rdCreate {
+  border-radius: 13px;
+  background: #e6efe8;
+  padding: 16px;
+  margin: 0 0 12px;
+}
+.rdGoal b {
+  font-size: 17px;
+}
+.rdPanel p,
+.rdPanel small,
+.rdPanel dd {
+  color: #45605f;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.rdPanel h3 {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  margin: 18px 0 9px;
+}
+.rdPanel h3 svg {
+  width: 18px;
+}
+.rdLine,
+.rdDays {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rdDays span,
+.rdDays button,
+.rdAI button {
+  background: #eee9db;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.rdList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 11px;
+}
+.rdRoute {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin: 15px 0;
+}
+.rdRoute:before {
+  content: '';
+  background: #d8c5a3;
+  width: 5px;
+  left: 29px;
+  top: 28px;
+  bottom: 28px;
+  position: absolute;
+}
+.rdList button,
+.rdRoute button,
+.rdLog button {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f7f4e9;
+  border-radius: 10px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.rdList button:hover:not(:disabled),
+.rdRoute button:hover:not(:disabled),
+.rdLog button:hover {
+  background: #fff0ce;
+  color: var(--ink);
+}
+.rdRoute button {
+  font-size: 13px;
+  position: relative;
+  background: transparent;
+}
+.rdRoute b {
+  font-size: 15px;
+}
+.rdRoute button[aria-current='true'] {
+  background: #d9eee3;
+}
+.rdRoute i {
+  background: #167061;
+  border: 2px solid white;
+  color: white;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.rdRoute svg,
+.rdList svg {
+  width: 18px;
+}
+.rdRoute button:disabled i {
+  background: #746f5d;
+}
+.rdRoute span,
+.rdLog span {
+  margin-right: auto;
+}
+.rdRoute strong {
+  white-space: nowrap;
+  color: var(--teal);
+}
+.rdList small,
+.rdRoute small,
+.rdLog small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+}
+.rdApp .rdAccent {
+  padding: 9px 15px;
+  font-size: 14px;
+}
+.rdCreate {
+  display: grid;
+  gap: 11px;
+  margin-top: 12px;
+}
+.rdPanel input,
+.rdPanel select,
+.rdPanel textarea {
+  background: #fffef6;
+  border: 1px solid #bac9c1;
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  resize: vertical;
+  user-select: text;
+}
+.rdLog {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  padding: 0;
+}
+.rdLog li {
+  font-size: 13px;
+  padding: 8px;
+  border-bottom: 1px solid #38553c19;
+}
+.rdLog strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.rdPanel dl > div {
+  display: flex;
+  gap: 9px;
+  padding: 10px 0;
+  align-items: center;
+}
+.rdPanel dt {
+  width: 145px;
+  flex-shrink: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+.rdPanel dd {
+  margin: 0;
+}
+.rdPanel .rdLink {
+  color: var(--teal);
+  margin-top: 20px;
+}
+.rdAI summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.rdAI p {
+  margin: 9px 0;
+}
+.rdAI button {
+  background: #fffaf0;
+  margin: 5px 9px 0 0;
+}
+.rdPanel .rdHint {
+  color: #7e4409;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #fcebc7;
+  margin-bottom: 10px;
+}
+.rdHighway {
+  position: relative;
+  margin-top: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.rdHighway svg {
+  display: block;
+  width: 100%;
+}
+.rdHighway button {
+  position: absolute;
+  translate: -50% -50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #fffce8;
+  background: #226558;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 1px 4px #49341450;
+}
+.rdHighway button:disabled {
+  background: #655e4b;
+  opacity: 1;
+}
+.rdHighway button[aria-current='true'] {
+  background: #cf581e;
+  outline: 5px solid #ee8a3e77;
+}
+.rdHighway button:not(:disabled):hover {
+  color: white;
+  filter: brightness(1.25);
+}
+.rdHighway button svg {
+  width: 15px;
+}
+.rdCards button {
+  align-items: flex-start;
+  border: 1px solid #d5ceb9;
+}
+.rdCards button[data-type='magic'] {
+  background: #f9dfaf;
+  border-color: #dda96a;
+}
+.rdCards button[data-type='local'] {
+  background: #e3eee6;
+  border-color: #b3cdbb;
+}
+.rdCards i {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  font-style: normal;
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+}
+.rdCards i svg {
+  width: 15px;
+  height: 15px;
+}
+.rdApp .rdActions button > span {
+  max-width: 92px;
+  white-space: normal;
+}
+.rdApp .rdActions button:not(.rdBrake) {
+  min-width: 47px;
+}
+@media (min-width: 941px) and (max-width: 1350px) {
+  .rdApp.onFoot .rdActions button {
+    padding: 6px 7px;
+    max-width: 74px;
+  }
+}
+@media (min-width: 941px) {
+  .rdApp.onFoot .rdActions {
+    flex-wrap: wrap;
+  }
+}
+.rdModal .rdRadar,
+.rdApp:has(.rdTactic) .rdRadar {
+  visibility: hidden;
+}
+.rdApp .rdMark.waypoint {
+  pointer-events: none;
+}
+.rdApp .rdMark.danger {
+  background: #962516;
+}
+@media (max-width: 1500px) {
+  .onFoot .rdActions kbd {
+    display: none;
+  }
+  .onFoot .rdActions button {
+    flex-direction: column;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 1180px) {
+  .rdActions kbd,
+  .rdCompass {
+    display: none;
+  }
+  .rdActions button {
+    flex-direction: column;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .rdActions {
+    max-width: calc(100vw - 460px);
+    left: 53%;
+  }
+  .rdMeter {
+    transform: scale(0.82);
+    transform-origin: bottom left;
+  }
+  .rdQuick {
+    display: none;
+  }
+  .rdRadar {
+    scale: 0.86;
+    transform-origin: bottom right;
+  }
+}
+@media (pointer: coarse), (max-width: 940px) {
+  .rdApp {
+    --edge: 14px;
+  }
+  .rdQuick,
+  .rdActions kbd,
+  .rdStart kbd {
+    display: none;
+  }
+  .rdActions button.rdBrake {
+    display: flex;
+  }
+  .rdStick {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    bottom: 22px;
+    left: 24px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #1835338c;
+    box-shadow: inset 0 0 0 2px #fffff5b0;
+    touch-action: none;
+  }
+  .rdStick div {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #fffbe4db;
+    box-shadow: 0 3px 5px #1236;
+  }
+  .rdActions {
+    max-width: calc(100vw - 170px);
+    right: var(--edge);
+    left: auto;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .rdActions button,
+  .onFoot .rdActions button {
+    padding: 6px;
+    font-size: 12px;
+    min-height: 42px;
+    flex-direction: column;
+  }
+  .rdMeter {
+    bottom: auto;
+    top: calc(var(--edge) + 172px);
+    transform: scale(0.72);
+    transform-origin: top left;
+  }
+  .rdRadar {
+    bottom: auto !important;
+    top: calc(var(--edge) + 62px);
+    transform-origin: top right;
+    scale: 0.75;
+  }
+  .rdCall {
+    bottom: 156px;
+    max-width: 69vw;
+  }
+}
+@media (max-width: 680px), (max-height: 560px) {
+  .rdApp {
+    --edge: 10px;
+  }
+  .rdTop {
+    gap: 5px;
+  }
+  .rdTop .rdBrand {
+    min-width: 0;
+    gap: 6px;
+    padding: 6px 10px 6px 5px;
+    border-radius: 10px;
+  }
+  .rdBrand .rdBadge {
+    padding: 2px 3px 7px;
+  }
+  .rdBadge b {
+    font-size: 9px;
+  }
+  .rdBadge svg {
+    width: 25px;
+    height: 18px;
+  }
+  .rdBrand span:last-child b {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+  .rdBrand small {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+  .rdStatus,
+  .rdTools {
+    padding: 2px;
+    gap: 0;
+    border-radius: 9px;
+  }
+  .rdTop .rdTools button,
+  .rdTop .rdStatus button {
+    width: 30px;
+    height: 34px;
+  }
+  .rdStatus button + button {
+    width: 40px !important;
+    gap: 1px;
+    font-size: 13px;
+  }
+  .rdTools svg,
+  .rdStatus svg {
+    width: 17px;
+  }
+  .rdStatus button + button svg {
+    display: none;
+  }
+  .rdMission {
+    padding: 7px 10px;
+    top: 64px;
+    width: max-content;
+    max-width: 182px;
+    border-radius: 9px;
+  }
+  .rdMission strong,
+  .rdMission p {
+    font-size: 11px;
+    margin-top: 0;
+  }
+  .rdMission b {
+    font-size: 15px;
+  }
+  .rdMission div {
+    gap: 4px;
+  }
+  .rdMeter {
+    top: 130px;
+    transform: scale(0.61);
+  }
+  .rdRadar {
+    top: 60px;
+    scale: 0.61;
+  }
+  .rdCompass {
+    display: none;
+  }
+  .rdTactic {
+    top: 160px;
+    max-width: 205px;
+    padding: 9px;
+    font-size: 12px;
+  }
+  .rdTactic p {
+    font-size: 10px;
+  }
+  .rdCall {
+    font-size: 12px;
+    bottom: 161px;
+    max-width: 85vw;
+  }
+  .rdStick {
+    width: 85px;
+    height: 85px;
+    left: 12px;
+    bottom: 30px;
+  }
+  .rdStick div {
+    width: 37px;
+    height: 37px;
+  }
+  .rdActions {
+    max-width: calc(100vw - 119px);
+    gap: 4px;
+    bottom: 15px;
+    background: #173536c9;
+  }
+  .rdActions button,
+  .onFoot .rdActions button {
+    font-size: 11px;
+    gap: 3px;
+    border-radius: 7px;
+    min-width: 45px;
+    padding: 5px;
+  }
+  .rdActions button span {
+    max-width: 56px;
+    white-space: normal;
+  }
+  .rdPanel {
+    height: 96dvh;
+    border-radius: 15px;
+  }
+  .rdPanel header {
+    padding: 10px 15px;
+  }
+  .rdPanel nav button {
+    flex-direction: column;
+    font-size: 11px;
+    gap: 4px;
+    padding: 9px 1px;
+  }
+  .rdPanel nav {
+    gap: 0;
+    padding: 0 5px;
+  }
+  .rdScroll {
+    padding: 12px;
+  }
+  .rdList {
+    grid-template-columns: 1fr;
+  }
+  .rdScroll dl > div {
+    display: grid;
+    gap: 2px;
+  }
+  .rdMark {
+    font-size: 11px !important;
+  }
+  .rdRoute button {
+    padding: 8px 5px;
+    gap: 7px;
+  }
+  .rdRoute:before {
+    left: 20px;
+  }
+  .rdDays span,
+  .rdRoute small {
+    font-size: 11px;
+  }
+  .rdDays {
+    gap: 4px;
+  }
+  .rdDays span {
+    padding: 6px;
+  }
+}
+@media (max-width: 415px) {
+  .rdTop .rdTools button:nth-child(4) {
+    display: none;
+  }
+  .rdTop .rdTools button {
+    width: 28px;
+  }
+}
+@media (max-width: 355px) {
+  .rdTop .rdTools button:first-child {
+    display: none;
+  }
+  .rdTop .rdTools button {
+    width: 25px;
+  }
+  .rdBrand .rdBadge {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .rdStart {
+    bottom: 12px;
+    gap: 6px;
+  }
+  .rdStart small {
+    display: none;
+  }
+  .rdApp .rdStart button {
+    padding: 10px 17px;
+    font-size: 15px;
+    min-width: 150px;
+  }
+  .rdCall {
+    bottom: 85px;
+  }
+  .rdMeter {
+    top: 130px;
+  }
+  .rdTactic {
+    top: 62px;
+    max-height: calc(100dvh - 140px);
+    overflow: auto;
+  }
+}

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   CircleHelp,
@@ -985,7 +985,12 @@ function App() {
               </button>
             </div>
             {modal === 'nav' && nav}
-            {modal === 'shelf' && <Shelf pick={selectView} />}
+            {modal === 'shelf' && (
+              <>
+                {!__CIRCLE_BUILD__ && <a href="/" style={{display:'inline-block',margin:'12px 24px'}}>← 忘忧十二夜首页</a>}
+                <Shelf pick={selectView} />
+              </>
+            )}
             {modal === 'practice' && (
               <Practice props={props} club={club} progress={() => show('progress')} />
             )}
@@ -1222,17 +1227,43 @@ function App() {
     </div>
   )
 }
+const Experiment=lazy(()=>import('./world/Experiment'))
+const RoundArchive=lazy(()=>import('./world/RoundArchive'))
+const Human = __CIRCLE_BUILD__ ? null : lazy(() => import('./human/Human'))
+const Gates = __CIRCLE_BUILD__ ? null : lazy(() => import('./gates/Gates'))
+const Road = __CIRCLE_BUILD__ ? null : lazy(() => import('./gates/road/Road'))
+const G17 = __CIRCLE_BUILD__ ? null : lazy(() => import('./gates/road/g17/G17'))
+const Original = __CIRCLE_BUILD__ ? null : lazy(() => import('./original/Original'))
+function surface() {
+  const q = new URLSearchParams(location.hash.slice(1))
+  if (!__CIRCLE_BUILD__ && q.get('road') === 'g17') return 'g17'
+  if (!__CIRCLE_BUILD__ && q.has('road')) return 'road'
+  if (!__CIRCLE_BUILD__ && q.has('gates')) return 'gates'
+  if(q.get('world')==='experiment')return 'experiment'
+  if(q.get('world')==='rounds')return 'rounds'
+  if (q.has('world')) return 'world'
+  if (!__CIRCLE_BUILD__ && q.has('listen')) return 'original'
+  if (location.hash && !q.has('life')) return 'reader'
+  if (__CIRCLE_BUILD__) return 'world'
+  if (q.has('life')) return 'human'
+  return new URLSearchParams(location.search).has('online') ? 'world' : 'original'
+}
 function Root() {
-  const world = !location.hash || initURL.has('world')
+  const [entry] = useState(surface)
   useEffect(() => {
     const change = () => {
-      const q = new URLSearchParams(location.hash.slice(1))
-      if ((world && !q.has('world') && location.hash) || (!world && q.has('world')))
-        location.reload()
+      if (entry !== surface()) location.reload()
     }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
-  }, [world])
-  return world ? <WorldApp /> : <App />
+  }, [entry])
+  if (entry === 'original' && Original) return <Suspense fallback={<div className="cwWaiting">忘忧十二夜 · 正在入座…</div>}><Original page={safePage} resume={resume} /></Suspense>
+  if (entry === 'gates' && Gates) return <Suspense fallback={<div className="cwWaiting">万界中枢 · 正在接入…</div>}><Gates /></Suspense>
+  if (entry === 'g17' && G17) return <Suspense fallback={<div className="cwWaiting">末日公路 · 正在装载北境走廊…</div>}><G17 /></Suspense>
+  if (entry === 'road' && Road) return <Suspense fallback={<div className="cwWaiting">末日公路 · 正在装载沿途地形…</div>}><Road /></Suspense>
+  if (entry === 'human' && Human) return <Suspense fallback={<div className="cwWaiting">人间模拟器 · 正在开场…</div>}><Human /></Suspense>
+  if(entry==='experiment')return <Suspense fallback={<div className="cwWaiting">打开测试轮次…</div>}><Experiment/></Suspense>
+  if(entry==='rounds')return <Suspense fallback={<div className="cwWaiting">打开测试轮次…</div>}><RoundArchive/></Suspense>
+  return entry === 'world' ? <WorldApp /> : <App />
 }
 createRoot(document.getElementById('root')!).render(<Root />)

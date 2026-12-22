@@ -4,19 +4,33 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "test:original": "node qa/original.mjs && node qa/nights.mjs",
+    "test:gates": "node qa/gates-engine.mjs && node qa/gates.mjs",
+    "test:road": "node qa/road-sim.mjs && node qa/road-world.mjs && node qa/road-ai.mjs && node qa/road.mjs",
+    "test:g17": "node qa/g17.mjs && node qa/g17-ui.mjs",
+    "test:g17-people": "node qa/g17-people.mjs && node qa/g17-people-ui.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/bundle-game.mjs",
     "start": "node server.mjs",
     "dev": "vite",
-    "test": "node qa/check.mjs && node qa/study.mjs && node qa/process.mjs && node qa/people.mjs && node qa/world.mjs && node qa/lab.mjs"
+    "test:online": "node qa/continuity.mjs && node qa/online.mjs && node qa/ensemble.mjs && node qa/circle.mjs",
+    "test:listening": "node qa/listening.mjs && node qa/initiative.mjs && node qa/api-listen.mjs",
+    "test:dictate": "node qa/dictate.mjs",
+    "test:human": "node qa/human-engine.mjs && node qa/human.mjs",
+    "test": "node qa/check.mjs && node qa/study.mjs && node qa/process.mjs && node qa/people.mjs && node qa/world.mjs && node qa/lab.mjs && node qa/nights.mjs"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "0.12.0",
+    "@netlify/blobs": "^11.1.15",
     "lucide-react": "^0.562.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "0.180.0",
+    "esbuild": "0.28.2",
     "playwright": "^1.57.0",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",

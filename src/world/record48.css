@@ -1,0 +1,44 @@
+.roundArchive .r48 {
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #fbf8ef;
+  color: #29473e;
+  border: 1px solid #c0ccc0;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.r48 summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.55rem 0;
+}
+.roundArchive .r48 p {
+  color: inherit;
+  line-height: 1.8;
+  margin: 0.4rem 0 0.8rem;
+}
+.roundArchive .r48 button {
+  width: auto;
+  margin: 4px;
+  padding: 0.5rem 0.75rem;
+  color: #24493f;
+  background: transparent;
+  border: 1px solid #92a69f;
+  border-radius: 12px;
+}
+.roundArchive .r48 button[aria-pressed="true"] {
+  color: white;
+  background: #365e51;
+}
+.r48 nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+.voice48 {
+  padding: 0.75rem 0.25rem;
+  border-top: 1px solid #d8ded3;
+}
+.voice48 small {
+  color: #52685e;
+}

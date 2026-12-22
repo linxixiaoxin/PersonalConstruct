@@ -1,0 +1,128 @@
+.glBar,
+.glTabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0;
+}
+.glBar select,
+.glBar button,
+.glTabs button {
+  font-size: 12px;
+  color: #275947;
+  background: #f7f5ec;
+  border: 1px solid #d7decf;
+  border-radius: 16px;
+  padding: 5px 10px;
+}
+.glBar select {
+  max-width: 130px;
+}
+.glBar button[aria-pressed='true'],
+.glTabs button[aria-pressed='true'] {
+  background: #205948;
+  color: white;
+}
+.cwBackdrop .glSheet {
+  width: min(94vw, 560px);
+  max-width: 560px;
+  overscroll-behavior: contain;
+}
+.glPage {
+  padding: 14px 17px;
+  border-radius: 12px;
+  background: #f5f2e7;
+  margin: 14px 0;
+  line-height: 1.7;
+}
+.glPage small,
+.glLink small {
+  color: #826442;
+}
+.cw .glLink {
+  display: block;
+  width: 100%;
+  padding: 11px 4px;
+  border-bottom: 1px solid #e6e2d6;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.glLink b,
+.glPage b {
+  color: #265d4e;
+}
+.glLink p {
+  margin: 4px 0;
+}
+.glMood {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #fffdf4;
+  color: #76562e;
+  padding: 1px 4px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px #392f1924;
+}
+.cwSeat .cwPhoto {
+  transition:
+    transform 0.6s,
+    filter 0.6s;
+}
+.cwSeat[data-feeling='疲惫'] .cwPhoto,
+.cwSeat[data-feeling='失落'] .cwPhoto {
+  filter: saturate(0.5);
+  transform: translateY(3px);
+}
+.cwSeat[data-feeling='委屈'] .cwPhoto,
+.cwSeat[data-feeling='紧张'] .cwPhoto {
+  outline: 2px solid #c88456;
+}
+.cwSeat[data-feeling='安心'] .cwPhoto {
+  outline: 2px solid #87ad98;
+}
+.cwSeat .cwPhoto.faceLeft .face {
+  transform: translateX(-2px) rotate(-4deg);
+}
+.cwSeat .cwPhoto.faceRight .face {
+  transform: translateX(2px) rotate(4deg);
+}
+.cwSeat .cwPhoto .face {
+  transition: transform 0.7s;
+}
+.glQuiet .nightModes,
+.glQuiet .cwContext,
+.glQuiet .cwMotive,
+.glQuiet .cwInnerNote,
+.glQuiet .cwImpact,
+.glQuiet .cwListenHint,
+.glQuiet .cwBottom,
+.glQuiet .cwListening button:nth-child(-n + 2),
+.glQuiet .glMood,
+.glWatch .cwCompose {
+  display: none;
+}
+.glQuiet .cwRoom {
+  background: radial-gradient(ellipse at center, #fffef8, #ece5d5);
+}
+@media (max-width: 620px) {
+  .glBar {
+    gap: 4px;
+  }
+  .glBar button,
+  .glBar select {
+    padding: 4px 6px;
+  }
+  .glBar select {
+    max-width: 102px;
+  }
+  .glMood {
+    font-size: 9px;
+    right: -8px;
+  }
+}

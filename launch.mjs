@@ -14,7 +14,7 @@ server.on('error', async (err) => {
   if (err.code === 'EADDRINUSE') {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(3000) })
-      if ((await response.text()).includes('<title>团体观察室 · 围坐现场</title>')) {
+      if ((await response.text()).includes('<title>忘忧十二夜 · 团体观察室</title>')) {
         openPage()
         return
       }

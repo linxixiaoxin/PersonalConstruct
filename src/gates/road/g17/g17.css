@@ -1,0 +1,499 @@
+.g17 {
+  --edge: clamp(16px, 2.4vw, 38px);
+  --ink: #173839;
+  --dark: #102f32ed;
+  --paper: #fffcf0f7;
+  --gold: #ffc261;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #f0dcba;
+  color: var(--ink);
+  font:
+    15px/1.45 'Microsoft Yahei',
+    system-ui,
+    sans-serif;
+  touch-action: none;
+  user-select: none;
+}
+.g17 * {
+  box-sizing: border-box;
+}
+.g17 canvas,
+.g17Load {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.g17 button,
+.g17 a {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.g17 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 12px;
+  min-height: 43px;
+  min-width: 43px;
+  padding: 8px 14px;
+  background: var(--paper);
+  box-shadow: 0 3px 12px #34200833;
+  touch-action: none;
+}
+.g17 button:hover {
+  filter: brightness(1.05);
+}
+.g17 button:active {
+  transform: scale(0.98);
+}
+.g17 button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.g17 button svg {
+  width: 19px;
+  height: 19px;
+}
+.g17 button.primary {
+  background: var(--gold);
+  color: #203b38;
+  box-shadow:
+    0 3px 0 #915926,
+    0 8px 23px #4224104a;
+}
+.g17 small {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+}
+.g17 b {
+  display: block;
+}
+.g17Info,
+.g17Meter,
+.g17Tools,
+.g17Action,
+.g17Radar,
+.g17Track,
+.g17Pad {
+  position: absolute;
+}
+.g17Info {
+  top: var(--edge);
+  left: var(--edge);
+}
+.g17Info button {
+  border-radius: 16px;
+  text-align: left;
+  gap: 14px;
+  padding: 12px 19px 12px 12px;
+}
+.g17Info .badge {
+  background: #13675e;
+  color: #fff7d4;
+  display: grid;
+  justify-items: center;
+  border-radius: 10px;
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.g17Info b {
+  font-size: 20px;
+}
+.g17Info small {
+  color: #266659;
+  letter-spacing: 0.07em;
+}
+.g17Distance,
+.g17Meter,
+.g17Action span,
+.g17Action small,
+.g17Radar span {
+  background: var(--dark);
+  color: white;
+  box-shadow: 0 4px 18px #24100f26;
+  backdrop-filter: blur(8px);
+}
+.g17Distance {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 12px;
+  padding: 9px 12px;
+  width: max-content;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffda92;
+}
+.g17Distance i {
+  height: 15px;
+  border-left: 1px solid #fff5;
+}
+.g17Tools {
+  top: var(--edge);
+  right: var(--edge);
+  display: flex;
+  gap: 1px;
+  padding: 3px;
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 4px 18px #24100f26;
+}
+.g17Tools button {
+  box-shadow: none;
+  background: transparent;
+  padding: 8px;
+}
+.g17Tools button:hover {
+  background: #16635c20;
+}
+.g17Track {
+  top: calc(var(--edge) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(28%, 360px);
+  background: #12383ac9;
+  border-radius: 30px;
+  padding: 10px 15px;
+}
+.g17Track div {
+  height: 2px;
+  background: #d9c7aa;
+  position: relative;
+}
+.g17Track b,
+.g17Track i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  background: #fffcdf;
+  width: 8px;
+  height: 8px;
+}
+.g17Track b {
+  background: #f78338;
+  border: 2px solid white;
+  width: 13px;
+  height: 13px;
+}
+.g17Meter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  left: var(--edge);
+  bottom: var(--edge);
+  padding: 16px 22px;
+  border-radius: 19px;
+}
+.g17Meter strong {
+  font-size: 43px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.g17Meter small {
+  color: #ffcf83;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+.g17 button.g17Radar {
+  right: var(--edge);
+  bottom: calc(var(--edge) + 10px);
+  width: 146px;
+  height: 146px;
+  padding: 0;
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+}
+.g17Radar svg:first-child {
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
+}
+.g17Radar span {
+  position: absolute;
+  bottom: -11px;
+  font-size: 12px;
+  padding: 6px 15px;
+  border-radius: 18px;
+}
+.g17Action {
+  left: 50%;
+  bottom: var(--edge);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+}
+.g17Action div {
+  display: flex;
+  gap: 10px;
+}
+.g17Action span,
+.g17Action small {
+  border-radius: 18px;
+  padding: 5px 14px;
+}
+.g17Action span {
+  font-size: 14px;
+}
+.g17Action button {
+  min-height: 49px;
+  font-size: 16px;
+  padding-inline: 18px;
+}
+.g17Action > button.primary {
+  font-size: 19px;
+  min-height: 57px;
+  padding-inline: 28px;
+}
+.g17 kbd {
+  border: 1px solid #122e3938;
+  border-radius: 5px;
+  background: #ffffff61;
+  padding: 1px 6px;
+  font: 600 12px/1.5 system-ui;
+}
+.g17Pad {
+  display: none;
+}
+.g17Overlay {
+  position: absolute;
+  inset: 0;
+  background: #16252963;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(5px);
+  padding: 12px;
+  touch-action: pan-y;
+}
+.g17Overlay section {
+  background: #fff9eb;
+  border-radius: 22px;
+  width: min(570px, 100%);
+  max-height: 94dvh;
+  overflow: auto;
+  box-shadow: 0 20px 80px #351c1240;
+  padding: 18px 23px;
+}
+.g17Overlay header,
+.g17Overlay footer,
+.g17Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.g17Overlay header b {
+  font-size: 21px;
+}
+.g17Overlay p {
+  line-height: 1.9;
+  margin: 16px 0;
+  font-size: 15px;
+}
+.g17Overlay p b {
+  display: inline;
+}
+.g17Overlay footer {
+  border-top: 1px solid #d2c6ac;
+  margin-top: 20px;
+  padding-top: 15px;
+  color: #116661;
+  font-size: 14px;
+}
+.g17Overlay button {
+  background: #e4eddf;
+  box-shadow: none;
+}
+.g17Overlay section > button {
+  margin: 4px 8px 4px 0;
+}
+.g17Atlas {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  align-items: center;
+  margin: 14px 0;
+}
+.g17Atlas > svg {
+  width: 100%;
+  height: 100%;
+  max-height: 395px;
+}
+.g17Atlas > div {
+  display: grid;
+  gap: 8px;
+}
+.g17Row {
+  padding: 11px 9px;
+  border: 1px solid #dccfb7;
+  border-radius: 12px;
+  background: #fffdf7;
+}
+.g17Row div {
+  margin-right: auto;
+}
+.g17Row small {
+  margin-top: 4px;
+  color: #67716b;
+}
+.g17Row button {
+  padding: 7px;
+  min-width: 38px;
+  min-height: 36px;
+  font-size: 13px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .g17 {
+    --edge: 12px;
+  }
+  .g17Track,
+  .g17Action small,
+  .g17 kbd {
+    display: none;
+  }
+  .g17Info button {
+    gap: 7px;
+    padding: 7px 10px;
+  }
+  .g17Info b {
+    font-size: 16px;
+  }
+  .g17Info small {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .g17Info .badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+  .g17Tools button {
+    min-height: 35px;
+    min-width: 35px;
+    padding: 5px;
+  }
+  .g17Tools button svg {
+    width: 16px;
+  }
+  .g17Distance {
+    font-size: 12px;
+    padding: 7px 9px;
+    margin-top: 6px;
+    gap: 5px;
+  }
+  .g17Meter {
+    bottom: calc(79px + env(safe-area-inset-bottom));
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 13px;
+  }
+  .g17Meter strong {
+    font-size: 29px;
+  }
+  .g17Meter small {
+    font-size: 9px;
+  }
+  .g17 button.g17Radar {
+    width: 94px;
+    height: 94px;
+    bottom: calc(90px + env(safe-area-inset-bottom));
+    border-width: 3px;
+  }
+  .g17Radar span {
+    font-size: 10px;
+    bottom: -7px;
+    padding: 4px 8px;
+  }
+  .g17Action {
+    bottom: calc(195px + env(safe-area-inset-bottom));
+  }
+  .g17Action button,
+  .g17Action > button.primary {
+    font-size: 14px;
+    padding: 7px 12px;
+    min-height: 42px;
+  }
+  .g17Action span {
+    white-space: normal;
+    min-width: max-content;
+    font-size: 12px;
+  }
+  .g17Pad {
+    display: flex;
+    justify-content: space-between;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+  }
+  .g17Pad div {
+    display: flex;
+    gap: 5px;
+  }
+  .g17Pad button {
+    font-size: 12px;
+    padding: 6px;
+    min-width: clamp(43px, 13vw, 62px);
+    height: 53px;
+  }
+  .g17Overlay section {
+    padding: 12px;
+  }
+  .g17Overlay header b {
+    font-size: 17px;
+  }
+  .g17Overlay p {
+    font-size: 13px;
+  }
+  .g17Atlas {
+    grid-template-columns: 19% 1fr;
+  }
+  .g17Row {
+    padding: 9px 6px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .g17Row small {
+    font-size: 10px;
+  }
+}
+@media (max-height: 540px) and (pointer: coarse) {
+  .g17Action {
+    bottom: 12px;
+  }
+  .g17Action span {
+    display: none;
+  }
+  .g17 button.g17Radar {
+    width: 75px;
+    height: 75px;
+  }
+}
+@media (max-width: 369px) {
+  .g17Info .badge {
+    display: none;
+  }
+  .g17Atlas {
+    grid-template-columns: 1fr;
+  }
+  .g17Atlas > svg {
+    display: none;
+  }
+  .g17Row b {
+    font-size: 12px;
+  }
+}

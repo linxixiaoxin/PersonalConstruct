@@ -1,0 +1,377 @@
+.r47 {
+  border-radius: 20px;
+  padding: 18px;
+  background: #163f39;
+  color: #f3efdd;
+  margin: 15px 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.r47 summary {
+  cursor: pointer;
+  color: #ffdc97;
+  font-weight: bold;
+}
+.r47 details {
+  margin: 8px 0;
+}
+.r47 a {
+  color: #d4f3e5;
+}
+.r47Grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(75px, 1fr));
+  gap: 5px;
+}
+.r47Bar {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 12px 0;
+}
+.r47 button {
+  background: #24554c;
+  font-size: 13px;
+  color: #ebead8;
+  border: 1px solid #f4e2be42;
+  border-radius: 10px;
+  padding: 7px;
+}
+.r47 button[aria-pressed='true'] {
+  color: #193e33;
+  background: #f6d898;
+}
+.r47Note,
+.r47Line.on {
+  background: #e2dfbb14;
+  border-radius: 12px;
+}
+.r47Note {
+  padding: 12px;
+  color: #f9deb2;
+}
+.r47Line {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid #ffffff24;
+  cursor: pointer;
+}
+.r47Line small {
+  color: #b5e3d1;
+}
+.r47Line p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+.r47Line blockquote {
+  margin: 0;
+  color: #e4c797;
+}
+.roundArchive details.r47 p {
+  color: #faf2db;
+  line-height: 1.8;
+}
+.roundArchive details.r47 a {
+  color: #9eeadb;
+}
+.roundArchive details.r47 button {
+  background: #29594e;
+  color: #fff4dc;
+  padding: 7px 10px;
+  border: 1px solid #d6f6e54a;
+}
+.roundArchive details.r47 button[aria-pressed='true'] {
+  background: #ffe3a4;
+  color: #17382e;
+}
+.roundArchive details.r47 button:hover {
+  background: #356c61;
+  color: white;
+}
+.r47Line > div {
+  min-width: 0;
+}
+.r47Line .face {
+  flex-shrink: 0;
+}
+.r47Study .raCompare > div:nth-child(2) {
+  color: #d7efdf;
+}
+.r47Study .raCompare {
+  border-color: #ffffff30;
+  font-size: 14px;
+}
+.r47Study {
+  max-height: 60dvh;
+  overflow: auto;
+}
+.raLab {
+  padding: 14px;
+  background: #eef1e7;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.raLab summary {
+  cursor: pointer;
+  color: #215a4d;
+  font-weight: bold;
+}
+.raCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #d0d7c9;
+  padding: 10px 0;
+  gap: 14px;
+}
+.raCompare > div:only-child {
+  grid-column: 1/-1;
+}
+.raCompare > div:nth-child(2) {
+  color: #216054;
+}
+.raCompare small {
+  opacity: 0.8;
+}
+.seasonMode,
+.seasonNights,
+.seasonScores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.seasonNights {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.roundArchive .seasonMode button,
+.roundArchive .seasonNights button,
+.roundArchive .seasonChoices select {
+  border: 1px solid #ccd8cb;
+  border-radius: 10px;
+  padding: 8px 4px;
+  color: #305848;
+  background: #fffcf3;
+  font-size: 14px;
+}
+.roundArchive .seasonMode button[aria-pressed='true'],
+.roundArchive .seasonNights button[aria-pressed='true'] {
+  background: #205646;
+  color: white;
+}
+.seasonScores {
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  color: #644d2d;
+}
+.seasonPanel {
+  background: #f6f2e8;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+.seasonChoices {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+.seasonPanel p {
+  margin: 8px 0;
+}
+.seasonScores small {
+  color: #197752;
+}
+@media (max-width: 580px) {
+  .seasonNights {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.roundArchive {
+  display: block;
+  max-width: 816px;
+  margin: auto;
+  padding: 24px clamp(14px, 4vw, 40px) 72px;
+  color: #293f38;
+  line-height: 1.7;
+  font-family: system-ui, 'Microsoft YaHei', sans-serif;
+}
+.roundArchive nav,
+.roundArchive footer,
+.raTop,
+.raTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.roundArchive nav,
+.roundArchive footer {
+  font-size: 13px;
+  color: #7e7868;
+}
+.roundArchive a,
+.raRef,
+.roundArchive footer button {
+  color: #256651;
+  text-decoration: none;
+}
+.roundArchive header {
+  all: unset;
+  display: block;
+  margin: 30px 0 24px;
+}
+.roundArchive h1 {
+  font:
+    600 clamp(30px, 5vw, 42px)/1.25 'Songti SC',
+    serif;
+  margin: 6px 0 12px;
+  letter-spacing: 0.06em;
+}
+.roundArchive header small,
+.roundArchive aside small {
+  display: block;
+  color: #96643c;
+  letter-spacing: 0.03em;
+}
+.roundArchive header p,
+.roundArchive details,
+.roundArchive aside {
+  font-size: 14px;
+  color: #586961;
+}
+.raRuns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.roundArchive button,
+.roundArchive select {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+.raRuns button,
+.raTools select,
+.raTools button {
+  border: 1px solid #d5dbce;
+  border-radius: 12px;
+  background: #fffdf6;
+  padding: 12px 8px;
+  font-size: 14px;
+}
+.raRuns button {
+  display: block;
+}
+.roundArchive button[aria-pressed='true']:hover {
+  color: white;
+}
+.raRuns span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.roundArchive button[aria-pressed='true'] {
+  background: #205646;
+  color: #fffdf7;
+  border-color: #205646;
+}
+.roundArchive aside {
+  padding: 14px 18px;
+  border-left: 3px solid #c39b63;
+  background: #f5eee1;
+  margin: 18px 0;
+}
+.roundArchive details {
+  margin: 18px 0;
+}
+.roundArchive summary {
+  cursor: pointer;
+}
+.raTools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid #deded0;
+  background: #faf8f1;
+  padding: 10px 0;
+  gap: 6px;
+}
+.raTools select,
+.raTools button {
+  font-size: 13px;
+  min-width: 0;
+  max-width: 36%;
+  padding: 8px 5px;
+}
+.raTools button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.roundArchive article {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px 8px;
+  border-bottom: 1px solid #dbded3;
+  overflow-wrap: anywhere;
+}
+.roundArchive article.selected {
+  background: #ebf2e8;
+}
+.raTop b {
+  color: #195a47;
+  font-size: 15px;
+}
+.raTop span,
+.raTop button,
+.roundArchive .raRef {
+  font-size: 12px;
+  color: #806b4b;
+}
+.raTop button {
+  margin-left: auto;
+}
+.roundArchive article p {
+  font-size: 16px;
+  margin: 6px 0;
+  line-height: 1.85;
+}
+.roundArchive .acting {
+  color: #607365;
+  font-size: 14px;
+}
+.raNote {
+  padding: 9px 13px;
+  margin: 9px 0 0;
+  background: #f4eddf;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #705838;
+}
+.roundArchive footer {
+  padding: 26px 0;
+}
+@media (max-width: 680px) {
+  .raRuns {
+    grid-template-columns: 1fr 1fr;
+  }
+  .roundArchive article {
+    padding: 18px 0;
+    gap: 10px;
+  }
+  .raTools select {
+    max-width: 33%;
+  }
+  .raTop {
+    gap: 5px;
+  }
+  .roundArchive header {
+    margin-top: 22px;
+  }
+}

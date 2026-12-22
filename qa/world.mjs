@@ -184,7 +184,7 @@ try {
       body: '<a href="' + callback + '">QA login</a>',
     })
   })
-  await p.goto(base)
+  await p.goto(base+'#world=live')
   await l('.cwMap').waitFor()
   assert.equal(await l('.cwSeat').count(), 10)
   assert.equal(await l('.cwLine').count(), 4)
@@ -285,7 +285,8 @@ try {
   )
   const login = async (i) => {
     await l('.cwAccount').nth(i).locator('.cwLogin').click()
-    await p.getByText('QA login').click()
+    // On Windows the callback saves the test account via a separate PowerShell process.
+    await p.getByText('QA login').click({ timeout: process.platform === 'win32' ? 45000 : 9000 })
     await l('[role=dialog]').waitFor()
     await click('知道了')
     await l('.cwAccount select[aria-label="当前模型"] option[value="test"]').waitFor({
