@@ -705,7 +705,9 @@ export function WorldApp() {
                     value={requestLimit}
                     onChange={(event) => setLimit(Number(event.target.value))}
                   >
-                    <option value={0}>持续到手动暂停或额度用完</option>
+                    <option value={0}>
+                      {online ? '不设次数上限，持续到手动暂停' : '持续到手动暂停或额度用完'}
+                    </option>
                     {[3, 5, 10, 20].map((limit) => (
                       <option key={limit} value={limit}>
                         {limit} 次
@@ -714,7 +716,9 @@ export function WorldApp() {
                   </select>
                 </label>
                 <div className="cwApiCost">
-                  每次生成消耗{online ? '站点模型额度' : '账号模型额度'}，中途打断也可能计费。
+                  {online
+                    ? '本站不限制模型调用次数。每次生成按用量计费，中途打断也可能计费。'
+                    : '每次生成消耗账号模型额度，中途打断也可能计费。'}
                   角色设定、相关记忆和近期对话会发送给 {selected?.provider || 'OpenAI'}。
                   切换页面、到达上限或请求失败会暂停。
                 </div>
@@ -733,7 +737,7 @@ export function WorldApp() {
               <>
                 <p>
                   本轮使用 {selected?.provider || account?.label} 的 {selected?.label || model}。
-                  {online ? '每次接话使用站点额度。' : '每次接话单独消耗套餐额度。'}
+                  {online ? '每次接话按模型用量计费。' : '每次接话单独消耗套餐额度。'}
                   输入文字、切换视角、离开标签页或换座都会暂停。
                 </p>
                 <label>

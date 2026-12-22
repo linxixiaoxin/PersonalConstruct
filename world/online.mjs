@@ -131,9 +131,6 @@ export async function game(req, db, ip, env = process.env, fetcher = fetch) {
         models.some((m) => m.id === p.model),
         '型号未启用，请重新选择。',
       )
-      await consume(db, 'minute/' + uid, 60000, 10)
-      await consume(db, 'daily/' + uid, 86400000, Number(env.GAME_USER_LIMIT || 30))
-      await consume(db, 'total', 86400000, Number(env.GAME_SITE_LIMIT || 300))
 
       return respond(
         w,

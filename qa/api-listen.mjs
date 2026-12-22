@@ -42,8 +42,6 @@ let cookie = '',
   started,
   block = false,
   repeat = false
-const clock = Date.now
-let shift = 0
 const calls = []
 const provider = async (url, opts) => {
   const body = JSON.parse(opts.body),
@@ -77,7 +75,6 @@ const provider = async (url, opts) => {
 }
 const handle = async (path, data) => {
   const origin = 'http://127.0.0.1'
-  if (path === 'propose') shift += 9000
   const r = await game(
     new Request(origin + '/play/' + path, {
       method: 'POST',
@@ -86,14 +83,13 @@ const handle = async (path, data) => {
     }),
     db,
     'demo',
-    { GAME_DEEPSEEK_KEY: 'fixture' },
+    { GAME_DEEPSEEK_KEY: 'fixture', GAME_USER_LIMIT: '1', GAME_SITE_LIMIT: '1' },
     provider,
   )
   if (r.headers.get('set-cookie')) cookie = r.headers.get('set-cookie').split(';')[0]
   return { status: r.status, json: await r.json() }
 }
 try {
-  Date.now = () => clock() + shift
   await handle('register', { name: '围坐测试', password: 'qa-fixture-only' })
   await p.route('**/play/*', async (route) => {
     const request = route.request(),
@@ -135,6 +131,7 @@ try {
   await click('暂停静听')
   await p.waitForTimeout(500)
   assert.ok(calls.length >= 14)
+  assert.ok(![...rows.keys()].some((key) => /^(total$|daily\/|minute\/)/.test(key)))
   const n = world().log.length
   assert.ok(n >= 18)
   assert.ok(
@@ -244,7 +241,6 @@ try {
   assert.ok(!repeated(isolated, { ...beat, body: '下次可以带上那本日记吗？' }))
   console.log('PASS private notes, replay protection, expiration and near duplicates')
 } finally {
-  Date.now = clock
   await browser.close()
   server?.close()
 }
